@@ -30,6 +30,9 @@ android {
         jvmTarget = "21"
     }
 
+    // The weather pictures are the same on both faces.
+    sourceSets["main"].res.srcDir("../shared-res")
+
     // The same checks run against the Civic and Round Glasses faces.
     sourceSets["test"].java.srcDir("../shared-test")
 }

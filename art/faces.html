@@ -1,6 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Watch face artwork</title>
 <!-- Draws the fixed artwork of the Civic and Round Glasses faces at 480x480, one layer at a time:
-     faces.html?layer=civic-bg | civic-eco | glasses-bg | glasses-ambient
+     faces.html?layer=civic-bg | civic-eco | glasses-bg | glasses-ambient | weather
+     The weather layer is a sheet of small pictures, 72 px each and 6 to a row, that render.ps1 cuts up.
      See art/render.ps1. Everything that changes (time, readings, needle) is in each watchface.xml. -->
 <style>@font-face{font-family:Saira;font-weight:500;src:url(../civic/src/main/res/font/saira_medium.ttf)}@font-face{font-family:Saira;font-weight:600;src:url(../civic/src/main/res/font/saira_semibold.ttf)}
 @font-face{font-family:League;src:url(../glasses/src/main/res/font/league_gothic.ttf)}body{margin:0}svg{display:block}</style>
@@ -10,7 +11,29 @@ const T=(t,x,y,s,c,w=600,an='middle',f='Saira')=>`<text font-family="${f}" font-
 const P=(r,t)=>{const q=Math.PI*(1-t);return [X+r*Math.cos(q),Y-r*Math.sin(q)]};
 const arc=(r,t0,t1)=>{const[p,q]=P(r,t0),[u,v]=P(r,t1);return `M${p} ${q}A${r} ${r} 0 0 1 ${u} ${v}`};
 const eco=c=>{let g='';for(let i=0;i<5;i++){const y=76+i*17,w=34-i*4.5,k=i*3;g+=`<path d="M${96-w+k*.6} ${y}h${w}l-3 12h${-w+4}z" fill="${c}"/><path d="M${384+w-k*.6} ${y}h${-w}l3 12h${w-4}z" fill="${c}"/>`}return g};
+// Weather pictures, each drawn on a 36 x 36 square.
+const cloud=(c,t='')=>`<path transform="${t}" d="M10 25a6.5 6.5 0 0 1-.6-13 9 9 0 0 1 17-1.6A7.4 7.4 0 0 1 27 25z" fill="${c}"/>`;
+const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffc531"/>`+[...Array(8)].map((_,i)=>`<path d="M${x} ${y-r-2.6}v-3.6" transform="rotate(${i*45} ${x} ${y})" stroke="#ffc531" stroke-width="3" stroke-linecap="round"/>`).join('');
+const moon=(t='')=>`<path transform="${t}" d="M22 5a13.5 13.5 0 1 0 9 19A12 12 0 0 1 22 5z" fill="#f3e7b0"/>`;
+const drop=(x,y,l)=>`<path d="M${x} ${y}l${-l*.35} ${l}" stroke="#3fa4ff" stroke-width="3.4" stroke-linecap="round"/>`;
+const flake=(x,y,r=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`;
+const line=(x,y,w,c)=>`<path d="M${x} ${y}h${w}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+const PALE='#d5dce8',DARK='#8794aa',up='translate(0 -4)';
+const WX={
+sun:sun(18,18,7.6),moon:moon(),
+partly_day:sun(23,13,5.6)+cloud(PALE,'translate(-1 9) scale(.92)'),partly_night:moon('translate(11 -2) scale(.72)')+cloud(PALE,'translate(-1 9) scale(.92)'),
+cloud:cloud(PALE,'translate(0 1.5)'),
+light_rain:cloud(PALE,up)+drop(14,26,5)+drop(24,26,5),
+rain:cloud(PALE,up)+drop(10.5,25.5,7)+drop(19,25.5,7)+drop(27.5,25.5,7),
+heavy_rain:cloud(DARK,up)+drop(8.5,25,9.5)+drop(15.5,25,9.5)+drop(22.5,25,9.5)+drop(29.5,25,9.5),
+thunder:cloud(DARK,up)+`<path d="M20 18l-8 10h5l-2 8 9-11h-5l3-7z" fill="#ffc531"/>`,
+snow:cloud(PALE,up)+flake(10,27)+flake(18,31)+flake(26,27),
+heavy_snow:cloud(DARK,up)+flake(8,26)+flake(16,26)+flake(24,26)+flake(12,32.5)+flake(20,32.5)+flake(28,32.5),
+sleet:cloud(PALE,up)+drop(12,25.5,7)+flake(19,29)+drop(28,25.5,7),
+fog:cloud(PALE,up)+line(6,26.5,24,'#a9b4c6')+line(10,32.5,18,'#a9b4c6'),
+wind:`<g fill="none" stroke="#bcd3e8" stroke-width="3.4" stroke-linecap="round"><path d="M4 13h17a4.5 4.5 0 1 0-4.5-4.5M4 20h24a4.5 4.5 0 1 1-4.5 4.5M4 27h11a4 4 0 1 1-4 4"/></g>`};
 const L={
+'weather':()=>Object.values(WX).map((g,i)=>`<g transform="translate(${i%6*72} ${Math.floor(i/6)*72}) scale(2)">${g}</g>`).join(''),
 'civic-eco':()=>eco('#23e07a'),
 'civic-bg':()=>{let g=eco('#2f5bff');
  const gauge=(x,l,r)=>`<rect x="${x}" y="195" width="150" height="8" fill="#262a3d"/>`+T(l,x,189,22,'#b3b8cc',500,'start')+T(r,x+150,189,22,'#b3b8cc',500,'end');

@@ -27,7 +27,7 @@ class WatchFaceRulesTest {
     @Test
     fun everyPictureAndFontNamedIsShippedAndUsed() {
         val drawn = Regex("""@drawable/(\w+)""").findAll(xml).map { it.groupValues[1] }.toSet()
-        assertEquals(drawn + "preview", files("drawable-nodpi"))
+        assertEquals(drawn + "preview", files("drawable-nodpi") + files("../../../../shared-res/drawable-nodpi"))
         assertEquals(elements("Font").map { it.getAttribute("family") }.toSet(), files("font"))
     }
 
@@ -63,6 +63,16 @@ class WatchFaceRulesTest {
         assertTrue(File("src/main/AndroidManifest.xml").readText().contains("android:hasCode=\"false\""))
         assertTrue(File("build.gradle.kts").readLines().none { it.trim().startsWith("implementation(") })
         assertTrue(Regex("""<Editable\s+value="true"""").containsMatchIn(File("src/main/res/xml/watch_face_info.xml").readText()))
+    }
+
+    /** The watch reports weather as a number from 1 to 15. One left out would show no picture. */
+    @Test
+    fun everyKindOfWeatherHasAPictureEachHour() {
+        for (hour in 1..4) {
+            val handled = Regex("""\[WEATHER\.HOURS\.$hour\.CONDITION] == (\d+)""").findAll(xml)
+                .map { it.groupValues[1].toInt() }.toSet()
+            assertEquals((1..15).toSet(), handled)
+        }
     }
 
     /** Robert reads the seconds, so they must stay on both faces and stay large. */
