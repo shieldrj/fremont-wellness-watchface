@@ -14,7 +14,7 @@ const L={
 'civic-eco':()=>eco('#23e07a'),
 'civic-bg':()=>{let g=eco('#2f5bff');
  const gauge=(x,l,r)=>`<rect x="${x}" y="195" width="150" height="8" fill="#262a3d"/>`+T(l,x,189,22,'#b3b8cc',500,'start')+T(r,x+150,189,22,'#b3b8cc',500,'end');
- g+=gauge(48,'E','F')+gauge(282,'0','Goal');
+ g+=gauge(48,'E','F')+gauge(282,'','Goal');
  g+=`<linearGradient id="s"><stop stop-color="${B}" stop-opacity="0"/><stop offset=".5" stop-color="${B}"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient><path d="M20 226Q240 206 460 226Q240 217 20 226Z" fill="url(#s)"/>`;
  g+=`<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="${X}" cy="${Y}" r="92"><stop offset=".58" stop-color="#0a1470"/><stop offset=".8" stop-color="#3355ff"/><stop offset="1" stop-color="#0d1a8c"/></radialGradient><path d="${arc(74,0,1)}" fill="none" stroke="url(#g)" stroke-width="34"/><path d="${arc(150,0,1)}" fill="none" stroke="${B}" stroke-width="4"/><path d="${arc(136,0,.875)}" fill="none" stroke="#6d7288" stroke-width="3"/><path d="${arc(133,.875,1)}" fill="none" stroke="#ff2b2b" stroke-width="10"/>`;
  for(let i=0;i<=16;i++){const t=i/16,big=i%2==0,[p,q]=P(140,t),[u,v]=P(big?120:128,t),[c1,c2]=P(57,t),[c3,c4]=P(91,t);

@@ -25,6 +25,16 @@
             <TimeText format="h:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="280" height="177"><Font family="saira_bold" size="118" color="#fff7f8fc"/></TimeText>
         </DigitalClock>
 
+        <!-- Seconds, between the two gauges -->
+        <PartText x="204" y="152" width="48" height="69">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="46" color="#fff7f8fc"><Template>%s<Parameter expression="[SECOND_TENS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="228" y="152" width="48" height="69">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="46" color="#fff7f8fc"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+
         <!-- Fuel gauge = battery. MPG gauge = steps. -->
         <PartDraw x="48" y="195" width="150" height="8"><Variant mode="AMBIENT" target="alpha" value="0"/><Rectangle x="0" y="0" width="150" height="8"><Fill color="#fff7f8fc"/><Transform target="width" value="150 * clamp([BATTERY_PERCENT], 0, 100) / 100"/></Rectangle></PartDraw>
         <PartDraw x="282" y="195" width="150" height="8"><Variant mode="AMBIENT" target="alpha" value="0"/><Rectangle x="0" y="0" width="150" height="8"><Fill color="#fff7f8fc"/><Transform target="width" value="150 * clamp([STEP_PERCENT], 0, 100) / 100"/></Rectangle></PartDraw>
