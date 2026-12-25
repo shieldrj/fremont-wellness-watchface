@@ -44,42 +44,182 @@
             <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="62" color="#ffffffff"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
         </PartText>
-        <PartText x="135" y="286" width="70" height="38">
+        <Group name="weather1" x="130" y="308" width="36" height="36"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.HOURS.1.CONDITION] == 1 || [WEATHER.HOURS.1.CONDITION] == 8) &amp;&amp; [WEATHER.HOURS.1.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.HOURS.1.CONDITION] == 1 || [WEATHER.HOURS.1.CONDITION] == 8) &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.HOURS.1.CONDITION] == 14) &amp;&amp; [WEATHER.HOURS.1.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.HOURS.1.CONDITION] == 14) &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.HOURS.1.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.HOURS.1.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.HOURS.1.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.HOURS.1.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.HOURS.1.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.HOURS.1.CONDITION] == 7 || [WEATHER.HOURS.1.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.HOURS.1.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.HOURS.1.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.HOURS.1.CONDITION] == 3 || [WEATHER.HOURS.1.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.HOURS.1.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="154" y="286" width="60" height="38">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 1) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 1) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
         </PartText>
-        <PartText x="135" y="307" width="70" height="54">
+        <PartText x="150" y="307" width="70" height="54">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.1.TEMPERATURE]"/></Template></Font></Text>
         </PartText>
-        <PartText x="211" y="286" width="70" height="38">
+        <Group name="weather2" x="208" y="308" width="36" height="36"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.HOURS.2.CONDITION] == 1 || [WEATHER.HOURS.2.CONDITION] == 8) &amp;&amp; [WEATHER.HOURS.2.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.HOURS.2.CONDITION] == 1 || [WEATHER.HOURS.2.CONDITION] == 8) &amp;&amp; ![WEATHER.HOURS.2.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.HOURS.2.CONDITION] == 14) &amp;&amp; [WEATHER.HOURS.2.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.HOURS.2.CONDITION] == 14) &amp;&amp; ![WEATHER.HOURS.2.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.HOURS.2.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.HOURS.2.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.HOURS.2.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.HOURS.2.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.HOURS.2.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.HOURS.2.CONDITION] == 7 || [WEATHER.HOURS.2.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.HOURS.2.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.HOURS.2.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.HOURS.2.CONDITION] == 3 || [WEATHER.HOURS.2.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.HOURS.2.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="232" y="286" width="60" height="38">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 2) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 2) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
         </PartText>
-        <PartText x="211" y="307" width="70" height="54">
+        <PartText x="228" y="307" width="70" height="54">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.2.TEMPERATURE]"/></Template></Font></Text>
         </PartText>
-        <PartText x="287" y="286" width="70" height="38">
+        <Group name="weather3" x="286" y="308" width="36" height="36"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.HOURS.3.CONDITION] == 1 || [WEATHER.HOURS.3.CONDITION] == 8) &amp;&amp; [WEATHER.HOURS.3.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.HOURS.3.CONDITION] == 1 || [WEATHER.HOURS.3.CONDITION] == 8) &amp;&amp; ![WEATHER.HOURS.3.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.HOURS.3.CONDITION] == 14) &amp;&amp; [WEATHER.HOURS.3.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.HOURS.3.CONDITION] == 14) &amp;&amp; ![WEATHER.HOURS.3.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.HOURS.3.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.HOURS.3.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.HOURS.3.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.HOURS.3.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.HOURS.3.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.HOURS.3.CONDITION] == 7 || [WEATHER.HOURS.3.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.HOURS.3.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.HOURS.3.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.HOURS.3.CONDITION] == 3 || [WEATHER.HOURS.3.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.HOURS.3.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="310" y="286" width="60" height="38">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 3) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 3) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
         </PartText>
-        <PartText x="287" y="307" width="70" height="54">
+        <PartText x="306" y="307" width="70" height="54">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.3.TEMPERATURE]"/></Template></Font></Text>
         </PartText>
-        <PartText x="363" y="286" width="70" height="38">
+        <Group name="weather4" x="364" y="308" width="36" height="36"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.HOURS.4.CONDITION] == 1 || [WEATHER.HOURS.4.CONDITION] == 8) &amp;&amp; [WEATHER.HOURS.4.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.HOURS.4.CONDITION] == 1 || [WEATHER.HOURS.4.CONDITION] == 8) &amp;&amp; ![WEATHER.HOURS.4.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.HOURS.4.CONDITION] == 14) &amp;&amp; [WEATHER.HOURS.4.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.HOURS.4.CONDITION] == 14) &amp;&amp; ![WEATHER.HOURS.4.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.HOURS.4.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.HOURS.4.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.HOURS.4.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.HOURS.4.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.HOURS.4.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.HOURS.4.CONDITION] == 7 || [WEATHER.HOURS.4.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.HOURS.4.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.HOURS.4.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.HOURS.4.CONDITION] == 3 || [WEATHER.HOURS.4.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.HOURS.4.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="388" y="286" width="60" height="38">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 4) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 4) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
         </PartText>
-        <PartText x="363" y="307" width="70" height="54">
+        <PartText x="384" y="307" width="70" height="54">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
             <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
             <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.4.TEMPERATURE]"/></Template></Font></Text>
