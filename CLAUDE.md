@@ -36,6 +36,25 @@ port means a stale mDNS record. Only Robert can re-pair: *Settings → Developer
 Wireless debugging → Pair new device* shows a 6-digit code that exists nowhere but the watch
 screen, and then `adb pair <ip>:<port> <code>`.
 
+## Three faces live here
+
+| Module | Name on the watch | Install with |
+|---|---|---|
+| `app` | Fremont Wellness | `.\deploy.ps1` |
+| `civic` | Civic Dash (the 2013 Civic's two-level dashboard) | `.\deploy.ps1 -Face civic` |
+| `glasses` | Round Glasses (after Trotsky's) | `.\deploy.ps1 -Face glasses` |
+
+- `civic` and `glasses` are drawn in two parts. The fixed artwork is a picture made by
+  `art/faces.html` (redraw it with `art/render.ps1`); everything that changes is in each module's
+  `res/raw/watchface.xml`. Both use a 480 x 480 canvas, the watch's real screen size.
+- Their shared tests are in `shared-test/`.
+- **Do not add a days-off countdown.** Robert asked for that spot to show his own complication
+  exactly as it is: school period by day, home PM2.5 after hours and on breaks.
+- **Never commit a screenshot from the watch.** It shows his real heart rate and steps, and this
+  repo is public. The `preview.png` files use sample readings.
+- Google's checker catches mistakes the build does not: download `wff-validator.jar` from the
+  releases of github.com/google/watchface and run it with `2 <path to watchface.xml>`.
+
 ## Slot 3 comes from another repo
 
 The school period shown in slot 3 is published by `school-period-complication`, which shares

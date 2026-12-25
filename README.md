@@ -1,5 +1,11 @@
 # Fremont Wellness Watch Face (Galaxy Watch 7 / Wear OS 5)
 
+This repo holds three watch faces: **Fremont Wellness** (`app`, described below), **Civic Dash**
+(`civic`), modeled on the dashboard of a 2013 Honda Civic, and **Round Glasses** (`glasses`), with
+the hour in one lens and the minutes in the other. The last two show weather, a four-hour forecast,
+heart rate, steps, battery, UV, sunset, and the school period or home air reading. They use the
+Saira Condensed and League Gothic fonts under the SIL Open Font License (`art/fonts/`).
+
 Custom high-density watch face designed for Robert's workday at the Fremont Academy Wellness Center. Built using Google & Samsung's official **Watch Face Format (WFF)** standard for maximum battery efficiency, OLED burn-in protection, and full complication customization.
 
 ---

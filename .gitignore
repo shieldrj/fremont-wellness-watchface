@@ -5,6 +5,8 @@
 .DS_Store
 /build
 /app/build
+/civic/build
+/glasses/build
 /captures
 .externalNativeBuild
 .cxx

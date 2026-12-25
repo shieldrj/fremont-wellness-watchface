@@ -1,0 +1,19 @@
+<#
+.SYNOPSIS
+    Redraws the fixed artwork of the Civic and Round Glasses faces from art\faces.html.
+    Uses Microsoft Edge without opening a window. Only needed after changing faces.html.
+#>
+$ErrorActionPreference = 'Stop'
+$edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+$root = Split-Path $PSScriptRoot
+$page = 'file:///' + ($PSScriptRoot -replace '\\', '/') + '/faces.html'
+$layers = @{ 'civic-bg' = 'civic\civic_bg'; 'civic-eco' = 'civic\civic_eco'; 'glasses-bg' = 'glasses\glasses_bg'; 'glasses-ambient' = 'glasses\glasses_ambient' }
+$jobs = foreach ($name in $layers.Keys) {
+    $face, $file = $layers[$name] -split '\\'
+    $out = Join-Path $root "$face\src\main\res\drawable-nodpi\$file.png"
+    $tempProfile = Join-Path $env:TEMP "watchface-art-$name"
+    Start-Process $edge -PassThru -WindowStyle Hidden -ArgumentList @('--headless=new', '--disable-gpu', '--hide-scrollbars',
+        '--allow-file-access-from-files', '--default-background-color=00000000', "--user-data-dir=`"$tempProfile`"",
+        '--virtual-time-budget=3000', '--window-size=480,480', "--screenshot=`"$out`"", "`"${page}?layer=$name`"")
+}
+$jobs | Wait-Process -Timeout 40

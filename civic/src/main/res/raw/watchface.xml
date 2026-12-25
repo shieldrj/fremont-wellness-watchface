@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Civic Dash: the two-level dashboard of a 2013 Honda Civic.
+     The fixed artwork is a picture drawn by art/faces.html. This file adds everything that changes.
+     Ambient (wrist down) hides it all and shows only the time, the date and an outline. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Artwork. The Eco Assist bars fade from blue to green as steps near the goal. -->
+        <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="@drawable/civic_bg"/></PartImage>
+        <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Transform target="alpha" value="255 * clamp([STEP_PERCENT], 0, 100) / 100"/><Image resource="@drawable/civic_eco"/></PartImage>
+
+        <!-- Top display: date, temperature, time -->
+        <PartText x="137" y="16" width="150" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="31" color="#fff7f8fc"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text>
+        </PartText>
+        <PartText x="248" y="16" width="80" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="31" color="#ff8ea2ff"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <DigitalClock x="100" y="29" width="280" height="177"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <TimeText format="h:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="280" height="177"><Font family="saira_bold" size="118" color="#fff7f8fc"/></TimeText>
+        </DigitalClock>
+
+        <!-- Fuel gauge = battery. MPG gauge = steps. -->
+        <PartDraw x="48" y="195" width="150" height="8"><Variant mode="AMBIENT" target="alpha" value="0"/><Rectangle x="0" y="0" width="150" height="8"><Fill color="#fff7f8fc"/><Transform target="width" value="150 * clamp([BATTERY_PERCENT], 0, 100) / 100"/></Rectangle></PartDraw>
+        <PartDraw x="282" y="195" width="150" height="8"><Variant mode="AMBIENT" target="alpha" value="0"/><Rectangle x="0" y="0" width="150" height="8"><Fill color="#fff7f8fc"/><Transform target="width" value="150 * clamp([STEP_PERCENT], 0, 100) / 100"/></Rectangle></PartDraw>
+        <PartText x="78" y="161" width="90" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="25" color="#fff7f8fc"><Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="305" y="161" width="90" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="25" color="#fff7f8fc"><Template>%s<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Tachometer = heart rate, 0 to 200. No needle until there is a reading. -->
+        <Group name="needle" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.80417"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="angle" value="clamp([HEART_RATE], 0, 200) * 0.9 - 90"/>
+            <PartDraw x="0" y="0" width="480" height="480"><Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0"/><Line startX="240" startY="340" endX="240" endY="252"><Stroke color="#ffffffff" thickness="6" cap="ROUND"/></Line></PartDraw>
+        </Group>
+        <PartText x="200" y="348" width="80" height="52">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="35" color="#fff7f8fc"><Template>%s<Parameter expression="round([HEART_RATE])"/></Template></Font></Text>
+        </PartText>
+        <PartText x="200" y="348" width="80" height="52">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="35" color="#fff7f8fc">--</Font></Text>
+        </PartText>
+
+        <!-- Warning-light positions: UV, sunset, and the school period / home air app -->
+        <PartText x="32" y="329" width="60" height="45">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="30" color="#fff7f8fc"><Template>%s<Parameter expression="[WEATHER.UV_INDEX]"/></Template></Font></Text>
+        </PartText>
+        <ComplicationSlot slotId="1" displayName="slot_sun" supportedTypes="SHORT_TEXT EMPTY" x="20" y="244" width="84" height="78">
+            <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingBox x="0" y="0" width="84" height="78"/>
+            <Complication type="SHORT_TEXT">
+                <PartImage x="29" y="7" width="26" height="26" tintColor="#ffffab2e"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+                <PartText x="0" y="26" width="84" height="39">
+                    <Text align="CENTER"><Font family="saira_semibold" size="26" color="#fff7f8fc"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+        </ComplicationSlot>
+        <ComplicationSlot slotId="2" displayName="slot_school_and_air" supportedTypes="SHORT_TEXT EMPTY" x="383" y="268" width="84" height="78">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.PeriodComplicationService"
+                primaryProviderType="SHORT_TEXT"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.PeriodComplicationService"
+                secondaryProviderType="SHORT_TEXT"
+                defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingBox x="0" y="0" width="84" height="78"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="0" width="84" height="38">
+                    <Text align="CENTER"><Font family="saira_semibold" size="25" color="#ff39d98a"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="0" y="23" width="84" height="54">
+                    <Text align="CENTER"><Font family="saira_semibold" size="36" color="#fff7f8fc"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+        </ComplicationSlot>
+
+        <!-- Next four hours -->
+        <PartText x="112" y="392" width="70" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_medium" size="22" color="#ffa7acc2"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 1) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 1) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="112" y="411" width="70" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="29" color="#fff7f8fc"><Template>%s°<Parameter expression="[WEATHER.HOURS.1.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="174" y="392" width="70" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_medium" size="22" color="#ffa7acc2"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 2) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 2) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="174" y="411" width="70" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="29" color="#fff7f8fc"><Template>%s°<Parameter expression="[WEATHER.HOURS.2.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="236" y="392" width="70" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_medium" size="22" color="#ffa7acc2"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 3) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 3) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="236" y="411" width="70" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="29" color="#fff7f8fc"><Template>%s°<Parameter expression="[WEATHER.HOURS.3.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="298" y="392" width="70" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_medium" size="22" color="#ffa7acc2"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 4) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 4) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="298" y="411" width="70" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="29" color="#fff7f8fc"><Template>%s°<Parameter expression="[WEATHER.HOURS.4.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Ambient -->
+        <PartDraw x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Arc centerX="240" centerY="386" width="300" height="300" startAngle="-90" endAngle="90"><Stroke color="#ff2a48ff" thickness="3"/></Arc></PartDraw>
+        <PartText x="160" y="17" width="160" height="45" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="saira_semibold" size="30" color="#ff85889a"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text>
+        </PartText>
+        <DigitalClock x="100" y="29" width="280" height="177" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+            <TimeText format="h:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" x="0" y="0" width="280" height="177"><Font family="saira_bold" size="118" color="#ffb4b7c4"/></TimeText>
+        </DigitalClock>
+    </Scene>
+</WatchFace>
