@@ -282,6 +282,32 @@
             <Text align="CENTER"><Font family="league_gothic" size="29" color="#ffff5a5f"><Template>%s steps<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
         </PartText>
 
+        <!-- Tap areas: invisible, on top. The two app slots open their own apps. -->
+        <PartDraw name="tap_date" x="170" y="24" width="140" height="54"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="CALENDAR"/>
+            <Rectangle x="0" y="0" width="140" height="54"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_forecast" x="46" y="294" width="390" height="62"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="390" height="62"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_heart" x="62" y="362" width="90" height="68"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="HEALTH_HEART_RATE"/>
+            <Rectangle x="0" y="0" width="90" height="68"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_uv" x="328" y="362" width="90" height="68"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="90" height="68"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_battery" x="150" y="430" width="62" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="BATTERY_STATUS"/>
+            <Rectangle x="0" y="0" width="62" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_steps" x="212" y="430" width="112" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.wear.shealth"/>
+            <Rectangle x="0" y="0" width="112" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+
         <!-- Ambient -->
         <PartImage x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Image resource="@drawable/glasses_ambient"/></PartImage>
         <PartText x="56" y="89" width="160" height="198" alpha="0">

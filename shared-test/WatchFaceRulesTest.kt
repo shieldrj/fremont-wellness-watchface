@@ -84,4 +84,26 @@ class WatchFaceRulesTest {
             assertTrue(font.getAttribute("size").toInt() >= 40)
         }
     }
+
+    /** Each reading opens its app. An area on top of another, or of an app slot, would steal its taps. */
+    @Test
+    fun everyReadingOpensItsAppAndNoTapAreasOverlap() {
+        val taps = elements("Launch").map { it.parentNode as Element }
+        val opens = taps.associate {
+            it.getAttribute("name") to (it.getElementsByTagName("Launch").item(0) as Element).getAttribute("target")
+        }
+        for (reading in listOf("date", "forecast", "uv", "heart", "battery", "steps")) {
+            assertTrue("$reading opens nothing", !opens["tap_$reading"].isNullOrEmpty())
+        }
+        val areas = (taps + elements("ComplicationSlot")).map { e ->
+            val (x, y, w, h) = listOf("x", "y", "width", "height").map { e.getAttribute(it).toInt() }
+            assertTrue("${e.getAttribute("name")} is too small to tap", w >= 44 && h >= 44)
+            listOf(x, y, x + w, y + h)
+        }
+        areas.forEachIndexed { i, a ->
+            areas.drop(i + 1).forEach { b ->
+                assertTrue("$a overlaps $b", a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1])
+            }
+        }
+    }
 }

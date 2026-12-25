@@ -282,6 +282,36 @@
             <Text align="CENTER"><Font family="saira_semibold" size="29" color="#fff7f8fc"><Template>%s°<Parameter expression="[WEATHER.HOURS.4.TEMPERATURE]"/></Template></Font></Text>
         </PartText>
 
+        <!-- Tap areas: invisible, on top. The two app slots open their own apps. -->
+        <PartDraw name="tap_date" x="165" y="18" width="95" height="48"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="CALENDAR"/>
+            <Rectangle x="0" y="0" width="95" height="48"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_temperature" x="262" y="18" width="80" height="48"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="80" height="48"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_battery" x="40" y="160" width="166" height="50"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="BATTERY_STATUS"/>
+            <Rectangle x="0" y="0" width="166" height="50"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_steps" x="274" y="160" width="166" height="50"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.wear.shealth"/>
+            <Rectangle x="0" y="0" width="166" height="50"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_heart" x="110" y="240" width="260" height="154"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="HEALTH_HEART_RATE"/>
+            <Rectangle x="0" y="0" width="260" height="154"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_uv" x="20" y="324" width="84" height="54"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="84" height="54"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_forecast" x="108" y="396" width="264" height="64"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="264" height="64"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+
         <!-- Ambient -->
         <PartDraw x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Arc centerX="240" centerY="386" width="300" height="300" startAngle="-90" endAngle="90"><Stroke color="#ff2a48ff" thickness="3"/></Arc></PartDraw>
         <PartText x="160" y="17" width="160" height="45" alpha="0">
