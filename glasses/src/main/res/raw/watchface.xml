@@ -304,7 +304,7 @@
             <Rectangle x="0" y="0" width="62" height="44"><Fill color="#00000000"/></Rectangle>
         </PartDraw>
         <PartDraw name="tap_steps" x="212" y="430" width="112" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Launch target="com.samsung.android.wear.shealth"/>
+            <Launch target="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.app.steps.view.StepsActivity"/>
             <Rectangle x="0" y="0" width="112" height="44"><Fill color="#00000000"/></Rectangle>
         </PartDraw>
 
