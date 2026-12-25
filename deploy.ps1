@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds the Fremont Wellness watch face and installs it on Robert's Galaxy Watch 7.
+    Builds one of the three watch faces and installs it on Robert's Galaxy Watch 7.
 
 .DESCRIPTION
     The watch has no stable address. Its IP, its randomized Wi-Fi MAC and its wireless-debugging
@@ -13,8 +13,11 @@
     That is not a hypothetical: com.shieldrj.wellnesswatchface.debug was found installed on the
     phone, where a watch face does nothing at all, while the watch went without the build.
 
+.PARAMETER Face
+    Which face: fremont (the default), civic or glasses.
+
 .PARAMETER SkipBuild
-    Install the APK already in app\build\outputs\apk\debug without rebuilding it.
+    Install the APK already in <module>\build\outputs\apk\debug without rebuilding it.
 
 .PARAMETER SkipTests
     Build without running the unit tests first. Off by default on purpose: the tests are the
@@ -22,6 +25,8 @@
 #>
 [CmdletBinding()]
 param(
+    [ValidateSet('fremont', 'civic', 'glasses')]
+    [string]$Face = 'fremont',
     [switch]$SkipBuild,
     [switch]$SkipTests
 )
@@ -30,11 +35,17 @@ $ErrorActionPreference = 'Stop'
 
 # The watch's serial. Everything else about its address is temporary.
 $WatchSerialFragment = 'RFAX60DJKDZ'
-$ApkPath = Join-Path $PSScriptRoot 'app\build\outputs\apk\debug\app-debug.apk'
+# Each face is its own Gradle module and its own app on the watch.
+$Module, $PackageBase, $FaceName = switch ($Face) {
+    'fremont' { 'app', 'com.shieldrj.wellnesswatchface', 'Fremont Wellness' }
+    'civic'   { 'civic', 'com.shieldrj.civicdash', 'Civic Dash' }
+    'glasses' { 'glasses', 'com.shieldrj.roundglasses', 'Round Glasses' }
+}
+$ApkPath = Join-Path $PSScriptRoot "$Module\build\outputs\apk\debug\$Module-debug.apk"
 # A hint for when the watch is dozing and not advertising. Gitignored: it is machine-local and
 # goes stale constantly, so it must never be mistaken for a fact about the watch.
 $AddressCachePath = Join-Path $PSScriptRoot '.watch-address'
-$PackageName = 'com.shieldrj.wellnesswatchface.debug'   # debug builds carry the .debug suffix
+$PackageName = "$PackageBase.debug"   # debug builds carry the .debug suffix
 
 function Write-Step($message) { Write-Host "==> $message" -ForegroundColor Cyan }
 function Write-Ok($message)   { Write-Host "    $message" -ForegroundColor Green }
@@ -48,8 +59,8 @@ if (-not $SkipBuild) {
     # unwraps a single-element array returned from an if, so the -SkipTests branch became a bare
     # string, and splatting a string passes its characters one at a time: gradle was handed ":".
     $tasks = @()
-    if (-not $SkipTests) { $tasks += ':app:testDebugUnitTest' }
-    $tasks += ':app:assembleDebug'
+    if (-not $SkipTests) { $tasks += ":${Module}:testDebugUnitTest" }
+    $tasks += ":${Module}:assembleDebug"
 
     Write-Step "Building ($($tasks -join ', '))"
     & $gradlew @tasks --console=plain
@@ -186,7 +197,7 @@ Write-Ok "Installed $PackageName - versionName=$onWatch"
 # older commit than HEAD because a stale APK got installed. The whole point of this script is
 # that what it says is on the watch really is on the watch, so the two are checked against each
 # other rather than trusted.
-$builtManifest = Join-Path $PSScriptRoot 'app\build\intermediates\merged_manifests\debug\processDebugManifest\AndroidManifest.xml'
+$builtManifest = Join-Path $PSScriptRoot "$Module\build\intermediates\merged_manifests\debug\processDebugManifest\AndroidManifest.xml"
 if ((Test-Path $builtManifest) -and $onWatch) {
     $match = Select-String -Path $builtManifest -Pattern 'android:versionName="([^"]*)"' |
         Select-Object -First 1
@@ -196,7 +207,7 @@ if ((Test-Path $builtManifest) -and $onWatch) {
             Write-Host ''
             Write-Host "MISMATCH: built '$built' but the watch reports '$onWatch'." -ForegroundColor Red
             Write-Host 'The watch is NOT running what was just built. Re-run with a clean build:'
-            Write-Host '  .\gradlew.bat :app:clean ; .\deploy.ps1'
+            Write-Host "  .\gradlew.bat :${Module}:clean ; .\deploy.ps1 -Face $Face"
             exit 1
         }
     }
@@ -223,6 +234,13 @@ foreach ($line in (& adb -s $serial shell dumpsys wallpaper 2>$null)) {
     }
 }
 
+# Every Watch Face Format face, including all of ours, runs inside a shared "runtime" service, so
+# the wallpaper names that service and not the face. The watch answers this question directly.
+# Give it a moment first: replacing the face on screen shows Samsung's default for a second or two.
+Start-Sleep -Seconds 4
+$answer = (& adb -s $serial shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation current-watchfaceid) -join ' '
+if ($answer -match 'result=1, data="([^"]+)"') { $activeFace = $Matches[1] }
+
 Write-Host ''
 if ($activeFace -and $activeFace -match [regex]::Escape($PackageName)) {
     Write-Host 'Done. This build is the face on the watch right now.' -ForegroundColor Green
@@ -230,7 +248,7 @@ if ($activeFace -and $activeFace -match [regex]::Escape($PackageName)) {
     Write-Host 'Installed, but this is NOT the face on the watch right now.' -ForegroundColor Yellow
     Write-Host "The watch is showing: $activeFace"
     Write-Host 'Nothing will look different until the face is switched: press and hold the'
-    Write-Host 'watch face, swipe to "Fremont Wellness" and tap it.'
+    Write-Host "watch face, swipe to '$FaceName' and tap it."
 } else {
     Write-Host 'Installed. Could not tell which face is selected.' -ForegroundColor Yellow
 }

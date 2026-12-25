@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Watch face artwork</title>
+<!-- Draws the fixed artwork of the Civic and Round Glasses faces at 480x480, one layer at a time:
+     faces.html?layer=civic-bg | civic-eco | glasses-bg | glasses-ambient
+     See art/render.ps1. Everything that changes (time, readings, needle) is in each watchface.xml. -->
+<style>@font-face{font-family:Saira;font-weight:500;src:url(../civic/src/main/res/font/saira_medium.ttf)}@font-face{font-family:Saira;font-weight:600;src:url(../civic/src/main/res/font/saira_semibold.ttf)}
+@font-face{font-family:League;src:url(../glasses/src/main/res/font/league_gothic.ttf)}body{margin:0}svg{display:block}</style>
+<body><script>
+const W='#f7f8fc',B='#2a48ff',X=240,Y=386;
+const T=(t,x,y,s,c,w=600,an='middle',f='Saira')=>`<text font-family="${f}" font-weight="${w}" text-anchor="${an}" x="${x}" y="${y}" font-size="${s}" fill="${c}">${t}</text>`;
+const P=(r,t)=>{const q=Math.PI*(1-t);return [X+r*Math.cos(q),Y-r*Math.sin(q)]};
+const arc=(r,t0,t1)=>{const[p,q]=P(r,t0),[u,v]=P(r,t1);return `M${p} ${q}A${r} ${r} 0 0 1 ${u} ${v}`};
+const eco=c=>{let g='';for(let i=0;i<5;i++){const y=76+i*17,w=34-i*4.5,k=i*3;g+=`<path d="M${96-w+k*.6} ${y}h${w}l-3 12h${-w+4}z" fill="${c}"/><path d="M${384+w-k*.6} ${y}h${-w}l3 12h${w-4}z" fill="${c}"/>`}return g};
+const L={
+'civic-eco':()=>eco('#23e07a'),
+'civic-bg':()=>{let g=eco('#2f5bff');
+ const gauge=(x,l,r)=>`<rect x="${x}" y="195" width="150" height="8" fill="#262a3d"/>`+T(l,x,189,22,'#b3b8cc',500,'start')+T(r,x+150,189,22,'#b3b8cc',500,'end');
+ g+=gauge(48,'E','F')+gauge(282,'0','Goal');
+ g+=`<linearGradient id="s"><stop stop-color="${B}" stop-opacity="0"/><stop offset=".5" stop-color="${B}"/><stop offset="1" stop-color="${B}" stop-opacity="0"/></linearGradient><path d="M20 226Q240 206 460 226Q240 217 20 226Z" fill="url(#s)"/>`;
+ g+=`<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="${X}" cy="${Y}" r="92"><stop offset=".58" stop-color="#0a1470"/><stop offset=".8" stop-color="#3355ff"/><stop offset="1" stop-color="#0d1a8c"/></radialGradient><path d="${arc(74,0,1)}" fill="none" stroke="url(#g)" stroke-width="34"/><path d="${arc(150,0,1)}" fill="none" stroke="${B}" stroke-width="4"/><path d="${arc(136,0,.875)}" fill="none" stroke="#6d7288" stroke-width="3"/><path d="${arc(133,.875,1)}" fill="none" stroke="#ff2b2b" stroke-width="10"/>`;
+ for(let i=0;i<=16;i++){const t=i/16,big=i%2==0,[p,q]=P(140,t),[u,v]=P(big?120:128,t),[c1,c2]=P(57,t),[c3,c4]=P(91,t);
+  g+=`<path d="M${p} ${q}L${u} ${v}" stroke="${W}" stroke-width="${big?5:3}"/>`;if(big)g+=`<path d="M${c1} ${c2}L${c3} ${c4}" stroke="#050818" stroke-width="2" opacity=".6"/>`;
+  if(i%4==0){const[x,y]=P(105,t);g+=T(i*12.5,x+(i==16?-3:0),y+(i%16?9:-2),i==16?19:23,W)}}
+ return g+`<path d="M240 357c-14-10-15-23-7-24 4 0 6 3 7 5 1-2 3-5 7-5 8 1 7 14-7 24z" fill="#ff3b3b"/>`+T('UV',62,334,23,'#39d98a')},
+'glasses-bg':()=>{const C='#ede3cf',R='#d8202a',G='#3a3732',t=(s,x,y,z,c)=>T(s,x,y,z,c,400,'middle','League');
+ return `<circle cx="240" cy="240" r="240" fill="#0b0a0a"/><path d="M209 134Q240 104 271 134" fill="none" stroke="${C}" stroke-width="8"/><path d="M44 172L8 158M436 172L472 158" stroke="${C}" stroke-width="8"/><circle cx="136" cy="190" r="80" fill="${C}"/><circle cx="344" cy="190" r="80" fill="${R}"/><g fill="none" stroke="${G}" stroke-width="9"><circle cx="136" cy="190" r="93"/><circle cx="344" cy="190" r="93"/></g><path d="M52 360H428" stroke="${R}" stroke-width="5"/>`+t('Heart',108,388,25,'#aaa293')+t('UV',372,388,25,'#aaa293')},
+'glasses-ambient':()=>`<g fill="none" stroke="#8c8678" stroke-width="3"><path d="M209 134Q240 104 271 134M44 172L8 158M436 172L472 158"/><circle cx="136" cy="190" r="93"/><circle cx="344" cy="190" r="93" stroke="#d8202a"/></g>`};
+const l=new URLSearchParams(location.search).get('layer');document.body.innerHTML=`<svg width="480" height="480" viewBox="0 0 480 480">${L[l]()}</svg>`;
+</script>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Round Glasses</string>
+    <string name="slot_sun">Sunrise and sunset</string>
+    <string name="slot_school_and_air">School period and home air</string>
+</resources>

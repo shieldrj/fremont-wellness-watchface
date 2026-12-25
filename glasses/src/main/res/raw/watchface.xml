@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round Glasses: the hour in one lens, the minutes in the other.
+     The fixed artwork is a picture drawn by art/faces.html. This file adds everything that changes.
+     Ambient (wrist down) hides it all and shows only the time, the date and an outline. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Artwork -->
+        <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="@drawable/glasses_bg"/></PartImage>
+
+        <!-- Rims: battery on the left, steps toward the goal on the right -->
+        <PartDraw x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Arc centerX="136" centerY="190" width="186" height="186" startAngle="0" endAngle="1"><Stroke color="#ffede3cf" thickness="9"/><Transform target="endAngle" value="clamp([BATTERY_PERCENT], 0, 100) * 3.599"/></Arc></PartDraw>
+        <PartDraw x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Arc centerX="344" centerY="190" width="186" height="186" startAngle="0" endAngle="1"><Stroke color="#ffd8202a" thickness="9"/><Transform target="endAngle" value="clamp([STEP_PERCENT], 0, 100) * 3.599"/></Arc></PartDraw>
+
+        <!-- Date, and the time in the lenses -->
+        <PartText x="130" y="19" width="220" height="69">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="46" color="#ffffffff"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text>
+        </PartText>
+        <PartText x="56" y="87" width="160" height="204">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="136" color="#ff0b0a0a"><Template>%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="264" y="87" width="160" height="204">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="136" color="#ffffffff"><Template>%s<Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Weather -->
+        <PartText x="34" y="277" width="100" height="93">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="62" color="#ffffffff"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="135" y="286" width="70" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 1) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 1) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="135" y="307" width="70" height="54">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.1.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.1.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="211" y="286" width="70" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 2) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 2) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="211" y="307" width="70" height="54">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.2.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.2.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="287" y="286" width="70" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 3) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 3) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="287" y="307" width="70" height="54">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.3.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.3.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="363" y="286" width="70" height="38">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s%s<Parameter expression="(((([HOUR_0_23] + 4) % 24) + 11) % 12) + 1"/><Parameter expression="(([HOUR_0_23] + 4) % 24) &lt; 12 ? &quot;a&quot; : &quot;p&quot;"/></Template></Font></Text>
+        </PartText>
+        <PartText x="363" y="307" width="70" height="54">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.HOURS.4.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="36" color="#ffede3cf"><Template>%s°<Parameter expression="[WEATHER.HOURS.4.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Heart, sunset, the school period / home air app, UV -->
+        <PartText x="68" y="381" width="80" height="57">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="38" color="#ffede3cf"><Template>%s<Parameter expression="round([HEART_RATE])"/></Template></Font></Text>
+        </PartText>
+        <PartText x="68" y="381" width="80" height="57">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[HEART_RATE] &gt; 0 ? 0 : 255"/>
+            <Text align="CENTER"><Font family="league_gothic" size="38" color="#ffede3cf">--</Font></Text>
+        </PartText>
+        <PartText x="332" y="381" width="80" height="57">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="38" color="#ffede3cf"><Template>%s<Parameter expression="[WEATHER.UV_INDEX]"/></Template></Font></Text>
+        </PartText>
+        <ComplicationSlot slotId="1" displayName="slot_sun" supportedTypes="SHORT_TEXT EMPTY" x="152" y="362" width="88" height="68">
+            <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingBox x="0" y="0" width="88" height="68"/>
+            <Complication type="SHORT_TEXT">
+                <PartImage x="31" y="4" width="26" height="26" tintColor="#ffffab2e"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+                <PartText x="0" y="23" width="88" height="51">
+                    <Text align="CENTER"><Font family="league_gothic" size="34" color="#ffede3cf"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+        </ComplicationSlot>
+        <ComplicationSlot slotId="2" displayName="slot_school_and_air" supportedTypes="SHORT_TEXT EMPTY" x="240" y="362" width="88" height="68">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.PeriodComplicationService"
+                primaryProviderType="SHORT_TEXT"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.PeriodComplicationService"
+                secondaryProviderType="SHORT_TEXT"
+                defaultSystemProvider="NEXT_EVENT" defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingBox x="0" y="0" width="88" height="68"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="0" y="-2" width="88" height="38">
+                    <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="0" y="19" width="88" height="57">
+                    <Text align="CENTER"><Font family="league_gothic" size="38" color="#ffede3cf"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+        </ComplicationSlot>
+        <PartText x="148" y="424" width="80" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="29" color="#ffede3cf"><Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="199" y="424" width="130" height="44">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="29" color="#ffff5a5f"><Template>%s steps<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Ambient -->
+        <PartImage x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Image resource="@drawable/glasses_ambient"/></PartImage>
+        <PartText x="56" y="89" width="160" height="198" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="league_gothic" size="132" color="#ffb9b1a0"><Template>%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="264" y="89" width="160" height="198" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="league_gothic" size="132" color="#ffd8202a"><Template>%s<Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="140" y="288" width="200" height="57" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="league_gothic" size="38" color="#ff8c8678"><Upper><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Upper></Font></Text>
+        </PartText>
+    </Scene>
+</WatchFace>
