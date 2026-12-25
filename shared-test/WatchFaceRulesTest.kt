@@ -64,4 +64,14 @@ class WatchFaceRulesTest {
         assertTrue(File("build.gradle.kts").readLines().none { it.trim().startsWith("implementation(") })
         assertTrue(Regex("""<Editable\s+value="true"""").containsMatchIn(File("src/main/res/xml/watch_face_info.xml").readText()))
     }
+
+    /** Robert reads the seconds, so they must stay on both faces and stay large. */
+    @Test
+    fun secondsAreShownLarge() {
+        for (digit in listOf("SECOND_TENS_DIGIT", "SECOND_UNITS_DIGIT")) {
+            val font = elements("Parameter").single { it.getAttribute("expression") == "[$digit]" }
+                .parentNode.parentNode as Element
+            assertTrue(font.getAttribute("size").toInt() >= 40)
+        }
+    }
 }

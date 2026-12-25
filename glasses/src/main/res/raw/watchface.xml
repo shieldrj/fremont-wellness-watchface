@@ -28,6 +28,16 @@
             <Text align="CENTER"><Font family="league_gothic" size="136" color="#ffffffff"><Template>%s<Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
         </PartText>
 
+        <!-- Seconds, where the nose would be -->
+        <PartText x="210" y="231" width="40" height="72">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="48" color="#ffffffff"><Template>%s<Parameter expression="[SECOND_TENS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="230" y="231" width="40" height="72">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="league_gothic" size="48" color="#ffffffff"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+
         <!-- Weather -->
         <PartText x="34" y="277" width="100" height="93">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -95,7 +105,9 @@
             <DefaultProviderPolicy defaultSystemProvider="SUNRISE_SUNSET" defaultSystemProviderType="SHORT_TEXT"/>
             <BoundingBox x="0" y="0" width="88" height="68"/>
             <Complication type="SHORT_TEXT">
-                <PartImage x="31" y="4" width="26" height="26" tintColor="#ffffab2e"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+                <PartText x="0" y="-2" width="88" height="38">
+                    <Text align="CENTER"><Font family="league_gothic" size="25" color="#ffaaa293"><Template>%s<Parameter expression="subText([COMPLICATION.TEXT], textLength([COMPLICATION.TEXT]) - 2, textLength([COMPLICATION.TEXT])) == &quot;AM&quot; ? &quot;Sunrise&quot; : &quot;Sunset&quot;"/></Template></Font></Text>
+                </PartText>
                 <PartText x="0" y="23" width="88" height="51">
                     <Text align="CENTER"><Font family="league_gothic" size="34" color="#ffede3cf"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
                 </PartText>
