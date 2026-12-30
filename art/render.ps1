@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Redraws the fixed artwork of the Civic, Round Glasses and Foothills faces from art\faces.html.
+    Redraws the fixed artwork of the Civic, Round Glasses, Foothills and Bengals faces from art\faces.html.
     Uses Microsoft Edge without opening a window. Only needed after changing faces.html.
 #>
 $ErrorActionPreference = 'Stop'
@@ -13,7 +13,8 @@ $sheet = Join-Path $env:TEMP 'watchface-weather.png'
 $layers = @{ 'weather' = ''; 'civic-bg' = 'civic\civic_bg'; 'civic-eco' = 'civic\civic_eco'; 'glasses-bg' = 'glasses\glasses_bg'; 'glasses-ambient' = 'glasses\glasses_ambient'
     'hills-sky-day' = 'foothills\sky_day'; 'hills-sky-dusk' = 'foothills\sky_dusk'; 'hills-sky-night' = 'foothills\sky_night'
     'hills-land-day' = 'foothills\land_day'; 'hills-land-dusk' = 'foothills\land_dusk'; 'hills-land-night' = 'foothills\land_night'
-    'hills-sun' = 'foothills\sun'; 'hills-ambient' = 'foothills\hills_ambient' }
+    'hills-sun' = 'foothills\sun'; 'hills-ambient' = 'foothills\hills_ambient'
+    'bengals-field' = 'bengals\field'; 'bengals-preview' = 'bengals\preview' }
 $jobs = foreach ($name in $layers.Keys) {
     $face, $file = $layers[$name] -split '\\'
     $out = if ($name -eq 'weather') { $sheet } else { Join-Path $root "$face\src\main\res\drawable-nodpi\$file.png" }

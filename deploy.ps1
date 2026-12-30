@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds one of the five watch faces and installs it on Robert's Galaxy Watch 7.
+    Builds one of the six watch faces and installs it on Robert's Galaxy Watch 7.
 
 .DESCRIPTION
     The watch has no stable address. Its IP, its randomized Wi-Fi MAC and its wireless-debugging
@@ -14,7 +14,8 @@
     phone, where a watch face does nothing at all, while the watch went without the build.
 
 .PARAMETER Face
-    Which face: fremont (the default), civic, glasses, foothills or nextstop.
+    Which face: fremont (the default), civic, glasses, foothills, nextstop or bengals.
+    gameday is the app that feeds the bengals face.
 
 .PARAMETER SkipBuild
     Install the APK already in <module>\build\outputs\apk\debug without rebuilding it.
@@ -25,7 +26,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('fremont', 'civic', 'glasses', 'foothills', 'nextstop')]
+    [ValidateSet('fremont', 'civic', 'glasses', 'foothills', 'nextstop', 'bengals', 'gameday')]
     [string]$Face = 'fremont',
     [switch]$SkipBuild,
     [switch]$SkipTests
@@ -42,6 +43,9 @@ $Module, $PackageBase, $FaceName = switch ($Face) {
     'glasses' { 'glasses', 'com.shieldrj.roundglasses', 'Round Glasses' }
     'foothills' { 'foothills', 'com.shieldrj.foothills', 'Foothills' }
     'nextstop' { 'nextstop', 'com.shieldrj.nextstop', 'Next Stop' }
+    'bengals' { 'bengals', 'com.shieldrj.bengals', 'Bengals' }
+    # Not a face: the app that follows the game for the Bengals face. Install it first.
+    'gameday' { 'gameday', 'com.shieldrj.gameday', 'Game Day' }
 }
 $ApkPath = Join-Path $PSScriptRoot "$Module\build\outputs\apk\debug\$Module-debug.apk"
 # A hint for when the watch is dozing and not advertising. Gitignored: it is machine-local and
@@ -213,6 +217,12 @@ if ((Test-Path $builtManifest) -and $onWatch) {
             exit 1
         }
     }
+}
+
+if ($Face -eq 'gameday') {
+    Write-Host ''
+    Write-Host 'Done. The Bengals face gets its game from this app.' -ForegroundColor Green
+    exit 0
 }
 
 # --- 5. Say whether the new build is actually the face on screen -------------------------------

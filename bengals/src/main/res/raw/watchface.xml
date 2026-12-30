@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bengals: the whole watch is the field from above, and the Bengals always drive up.
+     The grass, our end zone and the dark panel are field.png (art/faces.html, layer bengals-field).
+     Everything about the game comes from the :gameday app as pictures the size of the screen: slot 1 with
+     the wrist up, slot 2 with it down. Their places are in FieldArt.kt over there. Slot 3 has data only
+     between games, so the date, the kickoff, the weather and the steps are inside it and leave with it.
+     The time is drawn here, in the same place always, so the watch tells the time with no app and no signal. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="20:05:00"/>
+    <Scene backgroundColor="#ff000000">
+        <PartImage x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Image resource="@drawable/field"/>
+        </PartImage>
+
+        <!-- Slot 2 is under slot 1, so a tap reaches slot 1. Both open the same screen. -->
+        <ComplicationSlot slotId="2" displayName="slot_asleep" supportedTypes="PHOTO_IMAGE EMPTY" x="0" y="0" width="480" height="480">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.gameday.debug/com.shieldrj.gameday.AsleepFieldService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.gameday/com.shieldrj.gameday.AsleepFieldService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="480" height="480"/>
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+        <ComplicationSlot slotId="1" displayName="slot_field" supportedTypes="PHOTO_IMAGE EMPTY" x="0" y="0" width="480" height="480">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.gameday.debug/com.shieldrj.gameday.FieldService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.gameday/com.shieldrj.gameday.FieldService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="480" height="480"/>
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+
+        <PartText x="190" y="102" width="260" height="100">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="barlow_bold" size="78" color="#fffff6ee"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="160" y="160" width="280" height="100" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="barlow_semibold" size="84" color="#ffcfc4bb"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Between games -->
+        <ComplicationSlot slotId="3" displayName="slot_kickoff" supportedTypes="SHORT_TEXT EMPTY" x="190" y="196" width="260" height="164">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.gameday.debug/com.shieldrj.gameday.KickoffService"
+                primaryProviderType="SHORT_TEXT"
+                secondaryProvider="com.shieldrj.gameday/com.shieldrj.gameday.KickoffService"
+                secondaryProviderType="SHORT_TEXT"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="260" height="164"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="5" y="4" width="250" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="CENTER"><Font family="barlow_bold" size="30" color="#fffb4f14"><Template>%s, %s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="3" y="86" width="254" height="34">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="CENTER"><Font family="barlow_semibold" size="27" color="#ffc7d3ca"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+                <Group name="weather" x="6" y="122" width="30" height="30">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+                    <Condition>
+                        <Expressions>
+                            <Expression name="sun">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                            <Expression name="moon">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                            <Expression name="partly_day">([WEATHER.CONDITION] == 14) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                            <Expression name="partly_night">([WEATHER.CONDITION] == 14) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                            <Expression name="cloud">[WEATHER.CONDITION] == 2</Expression>
+                            <Expression name="light_rain">[WEATHER.CONDITION] == 12</Expression>
+                            <Expression name="rain">[WEATHER.CONDITION] == 6</Expression>
+                            <Expression name="heavy_rain">[WEATHER.CONDITION] == 4</Expression>
+                            <Expression name="thunder">[WEATHER.CONDITION] == 9</Expression>
+                            <Expression name="snow">[WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11</Expression>
+                            <Expression name="heavy_snow">[WEATHER.CONDITION] == 5</Expression>
+                            <Expression name="sleet">[WEATHER.CONDITION] == 10</Expression>
+                            <Expression name="fog">[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13</Expression>
+                            <Expression name="wind">[WEATHER.CONDITION] == 15</Expression>
+                        </Expressions>
+                        <Compare expression="sun"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                        <Compare expression="moon"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                        <Compare expression="partly_day"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                        <Compare expression="partly_night"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                        <Compare expression="cloud"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                        <Compare expression="light_rain"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                        <Compare expression="rain"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                        <Compare expression="heavy_rain"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                        <Compare expression="thunder"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                        <Compare expression="snow"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                        <Compare expression="heavy_snow"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                        <Compare expression="sleet"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                        <Compare expression="fog"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                        <Compare expression="wind"><PartImage x="0" y="0" width="30" height="30"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+                    </Condition>
+                </Group>
+                <PartText x="36" y="120" width="54" height="34">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+                    <Text align="START"><Font family="barlow_semibold" size="26" color="#fffff6ee"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="76" y="120" width="126" height="34">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="CENTER"><Font family="barlow_semibold" size="26" color="#fffff6ee"><Template>%s steps<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
+                </PartText>
+                <PartText x="196" y="120" width="58" height="34">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="END"><Font family="barlow_semibold" size="26" color="#fffff6ee"><Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+    </Scene>
+</WatchFace>
