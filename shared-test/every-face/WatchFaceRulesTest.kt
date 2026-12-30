@@ -20,6 +20,12 @@ class WatchFaceRulesTest : FaceFile() {
         assertEquals(elements("Font").map { it.getAttribute("family") }.toSet(), files("font"))
     }
 
+    /** The real watch cuts the last letter of tightened text. The emulator does not show it. */
+    @Test
+    fun noTextIsTightened() {
+        elements("Font").forEach { assertTrue(!it.getAttribute("letterSpacing").startsWith("-")) }
+    }
+
     @Test
     fun slotNamesAreStringResources() {
         val declared = Regex("""<string name="(\w+)"""")

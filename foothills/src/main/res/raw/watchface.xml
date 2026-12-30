@@ -71,9 +71,9 @@
             <Transform target="alpha" value="(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ![WEATHER.IS_DAY] &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] &lt; 6 || [HOUR_0_23] &gt; 17)) ? 255 : 0"/>
             <Text align="CENTER"><Font family="national_park_bold" size="28" color="#ffffffff"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Font></Text>
         </PartText>
-        <PartText x="20" y="191" width="440" height="168">
+        <PartText x="20" y="193" width="440" height="165">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Text align="CENTER"><Font family="national_park_extrabold" size="112" color="#ffffffff" letterSpacing="-0.018"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+            <Text align="CENTER"><Font family="national_park_extrabold" size="110" color="#ffffffff"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
         </PartText>
         <PartText x="386" y="280" width="44" height="48">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
@@ -86,29 +86,34 @@
             <Text align="CENTER"><Font family="national_park_bold" size="32" color="#ffa9cfb9"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
         </PartText>
 
-        <!-- Minutes left, and what they count to, from the school app -->
-        <ComplicationSlot slotId="2" displayName="slot_minutes" supportedTypes="RANGED_VALUE EMPTY" x="40" y="322" width="400" height="44">
+        <!-- Minutes left, and what they count to, from the school app. Below 0 there is no class, and
+             longer words like "Home air 12.4" need the pair moved to the right. -->
+        <ComplicationSlot slotId="2" displayName="slot_minutes" supportedTypes="RANGED_VALUE EMPTY" x="20" y="322" width="440" height="44">
             <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolDayService"
                 primaryProviderType="RANGED_VALUE"
                 secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolDayService"
                 secondaryProviderType="RANGED_VALUE"
                 defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
-            <BoundingBox x="0" y="0" width="400" height="44"/>
+            <BoundingBox x="0" y="0" width="440" height="44"/>
             <Complication type="RANGED_VALUE">
-                <PartText x="2" y="-1" width="180" height="45">
+                <PartText x="2" y="-1" width="200" height="45">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Transform target="x" value="[COMPLICATION.RANGED_VALUE_VALUE] &lt; 0 ? 30 : 2"/>
                     <Text align="END"><Font family="national_park_bold" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
                 </PartText>
-                <PartText x="194" y="-1" width="204" height="45">
+                <PartText x="214" y="-1" width="204" height="45">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Transform target="x" value="[COMPLICATION.RANGED_VALUE_VALUE] &lt; 0 ? 242 : 214"/>
                     <Text align="START"><Font family="national_park_bold" size="30" color="#ffffffff"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
                 </PartText>
-                <PartText x="2" y="-1" width="180" height="45" alpha="0">
+                <PartText x="2" y="-1" width="200" height="45" alpha="0">
                     <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <Transform target="x" value="[COMPLICATION.RANGED_VALUE_VALUE] &lt; 0 ? 30 : 2"/>
                     <Text align="END"><Font family="national_park_medium" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
                 </PartText>
-                <PartText x="194" y="-1" width="204" height="45" alpha="0">
+                <PartText x="214" y="-1" width="204" height="45" alpha="0">
                     <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <Transform target="x" value="[COMPLICATION.RANGED_VALUE_VALUE] &lt; 0 ? 242 : 214"/>
                     <Text align="START"><Font family="national_park_medium" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
                 </PartText>
             </Complication>
