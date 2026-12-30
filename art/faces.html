@@ -1,10 +1,11 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Watch face artwork</title>
 <!-- Draws the fixed artwork of the Civic, Round Glasses and Foothills faces at 480x480, one layer at a time:
      faces.html?layer=civic-bg | civic-eco | glasses-bg | glasses-ambient | weather
-     | hills-sky-day | hills-sky-dusk | hills-sky-night | hills-land-day | hills-land-dusk | hills-land-night | hills-sun | hills-ambient
+     | hills-sky-day | hills-sky-dusk | hills-sky-night | hills-land-day | hills-land-dusk | hills-land-night | hills-sun | hills-ambient | bengals-field | bengals-preview
      The weather layer is a sheet of small pictures, 72 px each and 6 to a row, that render.ps1 cuts up.
      See art/render.ps1. Everything that changes (time, readings, needle) is in each watchface.xml. -->
 <style>@font-face{font-family:Saira;font-weight:500;src:url(../civic/src/main/res/font/saira_medium.ttf)}@font-face{font-family:Saira;font-weight:600;src:url(../civic/src/main/res/font/saira_semibold.ttf)}
+@font-face{font-family:Barlow;src:url(../bengals/src/main/res/font/barlow_bold.ttf)}
 @font-face{font-family:League;src:url(../glasses/src/main/res/font/league_gothic.ttf)}body{margin:0}svg{display:block}</style>
 <body><script>
 const W='#f7f8fc',B='#2a48ff',X=240,Y=386;
@@ -39,7 +40,18 @@ const HILLS={day:['#5fb7c4','#ffe3a0','#5b9c86','#257a4d',.8],dusk:['#2f5d74','#
 const sky=k=>{const[a,b]=HILLS[k];let g=`<linearGradient id="k" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect width="480" height="260" fill="url(#k)"/>`;
  if(k=='night'){[[110,82],[160,52],[250,72],[300,34],[400,130],[78,128],[290,68],[210,38]].forEach(([x,y],i)=>g+=`<circle cx="${x}" cy="${y}" r="${i%3?1.8:2.8}" fill="#fff5d6"/>`);g+='<path transform="translate(-48 -40)" d="M356 66a30 30 0 1 0 22 48 25 25 0 0 1-22-48z" fill="#fff0c2"/>'}return g};
 const land=k=>{const[,,far,near,snow]=HILLS[k];return `<g transform="translate(0 28)"><path d="${RIDGE}V480H0z" fill="${far}"/><path d="M190 104L226 126 214 134 202 124 190 138 178 126 166 128z" fill="#fff" opacity="${snow}"/></g><path transform="translate(0 14)" d="M0 208C60 176 96 204 146 176S236 198 282 172 372 204 412 186 460 196 480 204V480H0z" fill="${near}"/><path d="M0 236C70 212 150 232 220 220S390 212 480 238V480H0z" fill="#0b3a22"/>`};
+// Bengals: the field from above. A yard is 2.88 px and our goal line is at y 384, as in gameday's FieldArt.kt.
+const BO='#fb4f14',BK='#0a0908',fieldY=n=>384-n*2.88,Bt=(t,x,y,s,c)=>T(t,x,y,s,c,400,'middle','Barlow');
+const tiger=()=>[[70,34,1],[112,40,-1],[368,40,1],[410,34,-1]].map(([x,w,d])=>`<path d="M${x-w/2} 480Q${x-w*.35} 430 ${x+d*13} 392Q${x+w*.35} 430 ${x+w/2} 480z" fill="${BK}"/>`).join('');
+const gridiron=()=>{let g='';for(let i=0;i<10;i++)g+=`<rect y="${fieldY(i*10+10)}" width="480" height="28.9" fill="${i%2?'#12331f':'#153b24'}"/>`;
+ for(let i=10;i<100;i+=10)g+=`<path d="M0 ${fieldY(i)}H480" stroke="#fff" stroke-width="2" opacity=".24"/>`;
+ return g+`<rect width="480" height="96" fill="#2b2624"/><rect y="384" width="480" height="96" fill="${BO}"/>${tiger()}<path d="M0 96H480M0 384H480" stroke="#fff" stroke-width="5" opacity=".9"/><rect x="142" y="391" width="204" height="100" rx="12" fill="${BK}"/><rect x="190" y="112" width="260" height="256" rx="18" fill="#07140c" opacity=".72"/>`};
+const pigskin=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-15 0C-9-10 9-10 15 0 9 10-9 10-15 0z" fill="#9a4a1f" stroke="#fff6ee" stroke-width="1.7"/><path d="M-6 0H6M-3.5-3v6M0-3v6M3.5-3v6" stroke="#fff6ee" stroke-width="1.7"/></g>`;
 const L={
+'bengals-field':gridiron,
+// For the watch's list of faces. A made-up game, and no team logo, because this repo is public.
+'bengals-preview':()=>gridiron()+[20,40,50,60,80].map(i=>Bt(i>50?100-i:i,58,fieldY(i)+9,26,'#ffffff88')).join('')+`<rect width="480" height="93.5" fill="#3b2491"/><rect x="113" y="${fieldY(66)}" width="30" height="${41*2.88}" fill="${BO}" opacity=".8"/><path d="M0 ${fieldY(73)}H186" stroke="#ffd23e" stroke-width="5"/>`+pigskin(128,fieldY(66),1.35,-90)+pigskin(322,426,.95,0)
+ +Bt('BAL',188,74,38,'#fff6ee')+Bt('17',264,83,74,'#fff6ee')+Bt('CIN',188,441,38,BO)+Bt('24',264,451,72,'#fff6ee')+Bt('8:05',320,184,78,'#fff6ee')+Bt('4th',254,234,40,BO)+Bt('2:51',366,234,40,'#fff6ee')+`<path d="M216 254H424" stroke="#55625a" stroke-width="2"/>`+Bt('2nd &amp; 7',320,308,56,'#fff6ee')+Bt('at BAL 34',320,346,32,'#c7d3ca'),
 ...Object.fromEntries(Object.keys(HILLS).flatMap(k=>[['hills-sky-'+k,()=>sky(k)],['hills-land-'+k,()=>land(k)]])),
 // 80 x 80, with the middle of the orange at 36,46.
 'hills-sun':()=>'<circle cx="36" cy="46" r="27" fill="#f58a1f"/><path d="M20 34a20 20 0 0 1 13-9" stroke="#ffc983" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M38 21c5-13 18-15 26-11-4 10-15 15-26 11z" fill="#1c7a43"/>',

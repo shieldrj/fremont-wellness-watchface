@@ -1,6 +1,6 @@
 # Fremont Wellness Watch Face (Galaxy Watch 7 / Wear OS 5)
 
-This repo holds five watch faces: **Fremont Wellness** (`app`, described below), **Civic Dash**
+This repo holds six watch faces: **Fremont Wellness** (`app`, described below), **Civic Dash**
 (`civic`), modeled on the dashboard of a 2013 Honda Civic, and **Round Glasses** (`glasses`), with
 the hour in one lens and the minutes in the other. The last two show weather, a four-hour forecast,
 heart rate, steps, battery, UV, sunset, and the school period or home air reading. They use the
@@ -11,6 +11,11 @@ an orange rises over the San Gabriels at 8:00 and sets at 4:30, along arcs that 
 In Next Stop the day is a metro line and a train rides from bell to bell. Both show the minutes left,
 weather, UV, steps, seconds, heart rate and battery. They need the companion `school-period-complication`
 app, and use the National Park and Golos Text fonts under the same license.
+
+**Bengals** (`bengals`) is a football field seen from above that follows the Cincinnati Bengals live: score, clock,
+possession, down and ball position. The `gameday` watch app feeds it from ESPN's public scoreboard, and
+between games it counts down to the next kickoff. It uses Barlow Condensed under the same license. This is a
+personal project, not connected with the Bengals, the NFL or ESPN.
 
 Custom high-density watch face designed for Robert's workday at the Fremont Academy Wellness Center. Built using Google & Samsung's official **Watch Face Format (WFF)** standard for maximum battery efficiency, OLED burn-in protection, and full complication customization.
 

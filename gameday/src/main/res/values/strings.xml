@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Game Day</string>
+    <string name="field_label">Football field</string>
+    <string name="asleep_label">Football field, wrist down</string>
+    <string name="kickoff_label">Next kickoff</string>
+</resources>

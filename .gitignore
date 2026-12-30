@@ -9,6 +9,8 @@
 /glasses/build
 /foothills/build
 /nextstop/build
+/bengals/build
+/gameday/build
 /captures
 .externalNativeBuild
 .cxx

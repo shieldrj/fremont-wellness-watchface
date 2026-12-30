@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Bengals</string>
+    <string name="slot_field">Football field</string>
+    <string name="slot_asleep">Football field, wrist down</string>
+    <string name="slot_kickoff">Next kickoff</string>
+</resources>

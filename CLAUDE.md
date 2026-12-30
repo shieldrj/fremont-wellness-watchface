@@ -36,7 +36,7 @@ port means a stale mDNS record. Only Robert can re-pair: *Settings → Developer
 Wireless debugging → Pair new device* shows a 6-digit code that exists nowhere but the watch
 screen, and then `adb pair <ip>:<port> <code>`.
 
-## Five faces live here
+## Six faces live here
 
 | Module | Name on the watch | Install with |
 |---|---|---|
@@ -45,8 +45,9 @@ screen, and then `adb pair <ip>:<port> <code>`.
 | `glasses` | Round Glasses (after Trotsky's) | `.\deploy.ps1 -Face glasses` |
 | `foothills` | Foothills (an orange crosses the sky over the school day) | `.\deploy.ps1 -Face foothills` |
 | `nextstop` | Next Stop (the school day as a metro line) | `.\deploy.ps1 -Face nextstop` |
+| `bengals` | Bengals (the field from above, live during a game) | `.\deploy.ps1 -Face gameday`, then `-Face bengals` |
 
-Robert chose the last two on 2026-12-29 for work, 6:00 AM to 4:30 PM, Monday to Friday. Round
+Robert chose Foothills and Next Stop on 2026-12-29 for work, 6:00 AM to 4:30 PM, Monday to Friday. Round
 Glasses is for after 4:30. His phone does the switching (Modes and Routines); no face can.
 
 - `civic` and `glasses` are drawn in two parts. The fixed artwork is a picture made by
@@ -68,6 +69,24 @@ Glasses is for after 4:30. His phone does the switching (Modes and Routines); no
   repo is public. The `preview.png` files use sample readings.
 - Google's checker catches mistakes the build does not: download `wff-validator.jar` from the
   releases of github.com/google/watchface and run it with `2 <path to watchface.xml>`.
+
+## The Bengals face and Game Day
+
+`gameday` is not a face. It is the watch app that follows the game and draws it for `bengals`. The face
+draws only the grass, the time, and the readings between games.
+
+- **Data:** ESPN's public scoreboard feed, one game at a time (about 3.5 KB a request). It is not an
+  official product and can change without notice. The feed moves play by play, so the game clock jumps.
+- **Timing:** `GameService` runs from 20 minutes before kickoff to the final. It asks every 3 seconds with
+  the wrist up and 12 with it down. An exact alarm starts it, because Android lets nothing else do so.
+- **The feed counts yards from the home goal line.** `Game.kt` turns that into yards from ours.
+- **Logos are downloaded by the watch and never committed.** This repo is public.
+- The places in `FieldArt.kt` must match the `bengals-field` layer in `art/faces.html`.
+- **Trying it without a Bengals game:** follow any live game, college too, by its ESPN numbers:
+  `adb -s <watch> shell am start -n com.shieldrj.gameday.debug/com.shieldrj.gameday.LiveActivity --es league
+  college-football --es team 97 --es event 401874427`. Add `--ez touchdown true` alone for the touchdown
+  screen. **Always finish with `--ez bengals true`**, or the watch keeps following the other team.
+- Tapping the face opens the same field full screen. Tapping that sets the TV delay.
 
 ## Slot 3 comes from another repo
 
