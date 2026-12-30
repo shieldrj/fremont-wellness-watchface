@@ -28,9 +28,9 @@
         </PartText>
 
         <!-- Time -->
-        <PartText x="20" y="34" width="440" height="207">
+        <PartText x="10" y="39" width="460" height="198">
             <Variant mode="AMBIENT" target="alpha" value="0"/>
-            <Text align="CENTER"><Font family="golos_bold" size="138" color="#ffffffff" letterSpacing="-0.036"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+            <Text align="CENTER"><Font family="golos_bold" size="132" color="#ffffffff"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
         </PartText>
 
         <!-- The day, from the school app -->
@@ -70,7 +70,7 @@
                         </PartDraw>
                     </Group>
                 </Group>
-                <PartText x="26" y="67" width="220" height="54">
+                <PartText x="26" y="67" width="290" height="54">
                     <Variant mode="AMBIENT" target="alpha" value="0"/>
                     <Text align="START"><Font family="golos_bold" size="36" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
                 </PartText>
@@ -205,9 +205,9 @@
         </PartDraw>
 
         <!-- Ambient -->
-        <PartText x="20" y="45" width="440" height="192" alpha="0">
+        <PartText x="10" y="48" width="460" height="186" alpha="0">
             <Variant mode="AMBIENT" target="alpha" value="255"/>
-            <Text align="CENTER"><Font family="golos_medium" size="128" color="#ffc9d2cc" letterSpacing="-0.036"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+            <Text align="CENTER"><Font family="golos_medium" size="124" color="#ffc9d2cc"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
         </PartText>
     </Scene>
 </WatchFace>
