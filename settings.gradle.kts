@@ -20,5 +20,5 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "fremont-wellness-watchface"
-include(":app", ":civic", ":glasses")
+include(":app", ":civic", ":glasses", ":foothills", ":nextstop")
 

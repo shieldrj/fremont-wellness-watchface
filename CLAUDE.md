@@ -36,18 +36,32 @@ port means a stale mDNS record. Only Robert can re-pair: *Settings → Developer
 Wireless debugging → Pair new device* shows a 6-digit code that exists nowhere but the watch
 screen, and then `adb pair <ip>:<port> <code>`.
 
-## Three faces live here
+## Five faces live here
 
 | Module | Name on the watch | Install with |
 |---|---|---|
 | `app` | Fremont Wellness | `.\deploy.ps1` |
 | `civic` | Civic Dash (the 2013 Civic's two-level dashboard) | `.\deploy.ps1 -Face civic` |
 | `glasses` | Round Glasses (after Trotsky's) | `.\deploy.ps1 -Face glasses` |
+| `foothills` | Foothills (an orange crosses the sky over the school day) | `.\deploy.ps1 -Face foothills` |
+| `nextstop` | Next Stop (the school day as a metro line) | `.\deploy.ps1 -Face nextstop` |
+
+Robert chose the last two on 2026-12-29 for work, 6:00 AM to 4:30 PM, Monday to Friday. Round
+Glasses is for after 4:30. His phone does the switching (Modes and Routines); no face can.
 
 - `civic` and `glasses` are drawn in two parts. The fixed artwork is a picture made by
   `art/faces.html` (redraw it with `art/render.ps1`); everything that changes is in each module's
   `res/raw/watchface.xml`. Both use a 480 x 480 canvas, the watch's real screen size.
-- Their shared tests are in `shared-test/`.
+- `foothills` and `nextstop` get the whole day from the school app: `SchoolDayService` (the line, the
+  train, the minutes, the next stop) and `SchoolSkyService` (the arcs). No bell time is in this repo.
+  **Install the school app first.** A face installed before it keeps an empty slot until the face is
+  removed and installed again.
+- The places and sizes of those pictures, and the sun's path, are fixed in two repos: here and in
+  `SchoolDayArt.kt` over there. Change both or neither.
+- They leave out Period 0 and 7, the number of students in the center, and appointments. Robert
+  asked for that.
+- Shared tests are in `shared-test/`: `every-face`, `hourly` (civic, glasses) and `workday`
+  (foothills, nextstop).
 - **Do not add a days-off countdown.** Robert asked for that spot to show his own complication
   exactly as it is: school period by day, home PM2.5 after hours and on breaks.
 - **Never commit a screenshot from the watch.** It shows his real heart rate and steps, and this

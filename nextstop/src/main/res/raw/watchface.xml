@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Next Stop: the school day as the line map inside a Moscow Metro car. Every bell is a stop and the
+     gold train rides between them.
+     The bell schedule is NOT in this file. The school-period-complication app sends the line (slot 1),
+     the train and the minutes left (slot 2) and the next stop (slot 3).
+     Ambient (wrist down) shows only the time, a thin line and the minutes left. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:56:32"/>
+    <Scene backgroundColor="#ff000000">
+        <!-- Date, and the seconds beside it. Two boxes, so the digits do not shift as they change. -->
+        <PartText x="46" y="34" width="180" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="END"><Font family="golos_semibold" size="28" color="#ffdfe7e2"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Font></Text>
+        </PartText>
+        <PartDraw x="236" y="53" width="8" height="8"><Variant mode="AMBIENT" target="alpha" value="0"/><Ellipse x="1" y="1" width="6" height="6"><Fill color="#ff28a35c"/></Ellipse></PartDraw>
+        <PartText x="243" y="34" width="40" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_semibold" size="28" color="#ff5fd08f"><Template>%s<Parameter expression="[SECOND_TENS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="261" y="34" width="40" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_semibold" size="28" color="#ff5fd08f"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="291" y="34" width="40" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="START"><Font family="golos_semibold" size="28" color="#ff5fd08f">s</Font></Text>
+        </PartText>
+
+        <!-- Time -->
+        <PartText x="20" y="34" width="440" height="207">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_bold" size="138" color="#ffffffff" letterSpacing="-0.036"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- The day, from the school app -->
+        <ComplicationSlot slotId="1" displayName="slot_line" supportedTypes="PHOTO_IMAGE EMPTY" x="30" y="222" width="420" height="68">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="420" height="68"/>
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="420" height="68"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+        <ComplicationSlot slotId="2" displayName="slot_minutes" supportedTypes="RANGED_VALUE EMPTY" x="30" y="222" width="420" height="120">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                primaryProviderType="RANGED_VALUE"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                secondaryProviderType="RANGED_VALUE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="420" height="120"/>
+            <Complication type="RANGED_VALUE">
+                <!-- The line up to the train, then the train. Below 0 means there is no train now. -->
+                <Group name="ride" x="0" y="0" width="420" height="40">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 0 ? 255 : 0"/>
+                    <PartDraw x="0" y="0" width="420" height="40">
+                        <Line startX="26" startY="20" endX="26" endY="20"><Stroke color="#ff28a35c" thickness="9" cap="ROUND"/><Transform target="endX" value="56 + 368 * [COMPLICATION.RANGED_VALUE_VALUE] - 30"/></Line>
+                    </PartDraw>
+                    <Group name="train" x="7" y="5" width="38" height="30">
+                        <Transform target="x" value="56 + 368 * [COMPLICATION.RANGED_VALUE_VALUE] - 30 - 19"/>
+                        <PartDraw x="0" y="0" width="38" height="30">
+                            <RoundRectangle x="0" y="0" width="38" height="30" cornerRadiusX="9" cornerRadiusY="9"><Fill color="#ffffc72c"/></RoundRectangle>
+                            <Rectangle x="8" y="9" width="9" height="9"><Fill color="#ff10231a"/></Rectangle>
+                            <Rectangle x="21" y="9" width="9" height="9"><Fill color="#ff10231a"/></Rectangle>
+                        </PartDraw>
+                    </Group>
+                </Group>
+                <PartText x="26" y="67" width="220" height="54">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="START"><Font family="golos_bold" size="36" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+                <!-- Wrist down: a thin line, a ring for the train, and the minutes -->
+                <Group name="ride_asleep" x="0" y="0" width="420" height="40" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <PartDraw x="0" y="0" width="420" height="40">
+                        <Line startX="26" startY="20" endX="394" endY="20"><Stroke color="#ff26332b" thickness="3" cap="ROUND"/></Line>
+                    </PartDraw>
+                    <Group name="ring" x="15" y="9" width="22" height="22">
+                        <Transform target="x" value="56 + 368 * [COMPLICATION.RANGED_VALUE_VALUE] - 30 - 11"/>
+                        <Transform target="alpha" value="[COMPLICATION.RANGED_VALUE_VALUE] &gt;= 0 ? 255 : 0"/>
+                        <PartDraw x="0" y="0" width="22" height="22">
+                            <Ellipse x="2" y="2" width="18" height="18"><Fill color="#ff000000"/><Stroke color="#ffffc72c" thickness="3"/></Ellipse>
+                        </PartDraw>
+                    </Group>
+                </Group>
+                <PartText x="60" y="44" width="300" height="51" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <Text align="CENTER"><Font family="golos_medium" size="34" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+        <ComplicationSlot slotId="3" displayName="slot_next" supportedTypes="LONG_TEXT EMPTY" x="216" y="296" width="212" height="46">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                primaryProviderType="LONG_TEXT"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                secondaryProviderType="LONG_TEXT"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="212" height="46"/>
+            <Complication type="LONG_TEXT">
+                <PartText x="2" y="5" width="206" height="36">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="END"><Font family="golos_semibold" size="24" color="#ffffffff"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+
+        <!-- Weather, UV and steps -->
+        <Group name="weather" x="72" y="348" width="36" height="36">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.CONDITION] == 14) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.CONDITION] == 14) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="95" y="340" width="110" height="51">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="golos_bold" size="34" color="#ffffffff"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="61" y="379" width="130" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="golos_medium" size="20" color="#ffa3b3a9"><Template>high %s°<Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="205" y="340" width="70" height="51">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="golos_bold" size="34" color="#ffffffff"><Template>%s<Parameter expression="[WEATHER.UV_INDEX]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="205" y="379" width="70" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_medium" size="20" color="#ffa3b3a9">UV</Font></Text>
+        </PartText>
+        <PartText x="276" y="340" width="140" height="51">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_bold" size="34" color="#ffffffff"><Template>%s<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
+        </PartText>
+        <PartText x="296" y="379" width="100" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_medium" size="20" color="#ffa3b3a9">steps</Font></Text>
+        </PartText>
+
+        <!-- Heart rate and battery, kept small -->
+        <PartText x="120" y="418" width="240" height="33">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="golos_bold" size="22" color="#ffdfe7e2"><Template>%s bpm · %s%%<Parameter expression="[HEART_RATE] &gt; 0 ? numberFormat(&quot;#&quot;, [HEART_RATE]) : &quot;--&quot;"/><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Tap areas: invisible, on top. The school slots open the school app by themselves. -->
+        <PartDraw name="tap_date" x="150" y="30" width="180" height="48"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="CALENDAR"/>
+            <Rectangle x="0" y="0" width="180" height="48"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_weather" x="74" y="346" width="198" height="64"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="198" height="64"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_steps" x="276" y="346" width="140" height="64"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.app.steps.view.StepsActivity"/>
+            <Rectangle x="0" y="0" width="140" height="64"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_heart" x="150" y="424" width="88" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="HEALTH_HEART_RATE"/>
+            <Rectangle x="0" y="0" width="88" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_battery" x="242" y="424" width="88" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="BATTERY_STATUS"/>
+            <Rectangle x="0" y="0" width="88" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+
+        <!-- Ambient -->
+        <PartText x="20" y="45" width="440" height="192" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="golos_medium" size="128" color="#ffc9d2cc" letterSpacing="-0.036"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+    </Scene>
+</WatchFace>

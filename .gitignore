@@ -7,6 +7,8 @@
 /app/build
 /civic/build
 /glasses/build
+/foothills/build
+/nextstop/build
 /captures
 .externalNativeBuild
 .cxx

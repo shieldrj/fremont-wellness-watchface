@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Foothills</string>
+    <string name="slot_arcs">School periods in the sky</string>
+    <string name="slot_minutes">Minutes to the bell</string>
+</resources>

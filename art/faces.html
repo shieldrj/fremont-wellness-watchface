@@ -1,6 +1,7 @@
 <!DOCTYPE html><meta charset="utf-8"><title>Watch face artwork</title>
-<!-- Draws the fixed artwork of the Civic and Round Glasses faces at 480x480, one layer at a time:
+<!-- Draws the fixed artwork of the Civic, Round Glasses and Foothills faces at 480x480, one layer at a time:
      faces.html?layer=civic-bg | civic-eco | glasses-bg | glasses-ambient | weather
+     | hills-sky-day | hills-sky-dusk | hills-sky-night | hills-land-day | hills-land-dusk | hills-land-night | hills-sun | hills-ambient
      The weather layer is a sheet of small pictures, 72 px each and 6 to a row, that render.ps1 cuts up.
      See art/render.ps1. Everything that changes (time, readings, needle) is in each watchface.xml. -->
 <style>@font-face{font-family:Saira;font-weight:500;src:url(../civic/src/main/res/font/saira_medium.ttf)}@font-face{font-family:Saira;font-weight:600;src:url(../civic/src/main/res/font/saira_semibold.ttf)}
@@ -32,7 +33,17 @@ heavy_snow:cloud(DARK,up)+flake(8,26)+flake(16,26)+flake(24,26)+flake(12,32.5)+f
 sleet:cloud(PALE,up)+drop(12,25.5,7)+flake(19,29)+drop(28,25.5,7),
 fog:cloud(PALE,up)+line(6,26.5,24,'#a9b4c6')+line(10,32.5,18,'#a9b4c6'),
 wind:`<g fill="none" stroke="#bcd3e8" stroke-width="3.4" stroke-linecap="round"><path d="M4 13h17a4.5 4.5 0 1 0-4.5-4.5M4 20h24a4.5 4.5 0 1 1-4.5 4.5M4 27h11a4 4 0 1 1-4 4"/></g>`};
+// Foothills: the San Gabriels above Pomona, like the label on an old orange crate. The sun is an orange.
+const RIDGE='M0 176L44 158 78 166 122 128 150 140 190 104 226 126 256 112 300 142 336 130 382 158 420 148 480 178';
+const HILLS={day:['#5fb7c4','#ffe3a0','#5b9c86','#257a4d',.8],dusk:['#2f5d74','#f3a55b','#7a6a63','#257a4d',.8],night:['#071a2b','#1c4a57','#174a4a','#0f3a34',.3]};
+const sky=k=>{const[a,b]=HILLS[k];let g=`<linearGradient id="k" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><rect width="480" height="260" fill="url(#k)"/>`;
+ if(k=='night'){[[110,82],[160,52],[250,72],[300,34],[400,130],[78,128],[290,68],[210,38]].forEach(([x,y],i)=>g+=`<circle cx="${x}" cy="${y}" r="${i%3?1.8:2.8}" fill="#fff5d6"/>`);g+='<path transform="translate(-48 -40)" d="M356 66a30 30 0 1 0 22 48 25 25 0 0 1-22-48z" fill="#fff0c2"/>'}return g};
+const land=k=>{const[,,far,near,snow]=HILLS[k];return `<g transform="translate(0 28)"><path d="${RIDGE}V480H0z" fill="${far}"/><path d="M190 104L226 126 214 134 202 124 190 138 178 126 166 128z" fill="#fff" opacity="${snow}"/></g><path transform="translate(0 14)" d="M0 208C60 176 96 204 146 176S236 198 282 172 372 204 412 186 460 196 480 204V480H0z" fill="${near}"/><path d="M0 236C70 212 150 232 220 220S390 212 480 238V480H0z" fill="#0b3a22"/>`};
 const L={
+...Object.fromEntries(Object.keys(HILLS).flatMap(k=>[['hills-sky-'+k,()=>sky(k)],['hills-land-'+k,()=>land(k)]])),
+// 80 x 80, with the middle of the orange at 36,46.
+'hills-sun':()=>'<circle cx="36" cy="46" r="27" fill="#f58a1f"/><path d="M20 34a20 20 0 0 1 13-9" stroke="#ffc983" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M38 21c5-13 18-15 26-11-4 10-15 15-26 11z" fill="#1c7a43"/>',
+'hills-ambient':()=>`<path transform="translate(0 28)" d="${RIDGE}" fill="none" stroke="#3f6a50" stroke-width="2.5"/>`,
 'weather':()=>Object.values(WX).map((g,i)=>`<g transform="translate(${i%6*72} ${Math.floor(i/6)*72}) scale(2)">${g}</g>`).join(''),
 'civic-eco':()=>eco('#23e07a'),
 'civic-bg':()=>{let g=eco('#2f5bff');
@@ -47,5 +58,5 @@ const L={
 'glasses-bg':()=>{const C='#ede3cf',R='#d8202a',G='#3a3732',t=(s,x,y,z,c)=>T(s,x,y,z,c,400,'middle','League');
  return `<circle cx="240" cy="240" r="240" fill="#0b0a0a"/><path d="M209 134Q240 104 271 134" fill="none" stroke="${C}" stroke-width="8"/><path d="M44 172L8 158M436 172L472 158" stroke="${C}" stroke-width="8"/><circle cx="136" cy="190" r="80" fill="${C}"/><circle cx="344" cy="190" r="80" fill="${R}"/><g fill="none" stroke="${G}" stroke-width="9"><circle cx="136" cy="190" r="93"/><circle cx="344" cy="190" r="93"/></g><path d="M52 360H428" stroke="${R}" stroke-width="5"/>`+t('Heart',108,388,25,'#aaa293')+t('UV',372,388,25,'#aaa293')},
 'glasses-ambient':()=>`<g fill="none" stroke="#8c8678" stroke-width="3"><path d="M209 134Q240 104 271 134M44 172L8 158M436 172L472 158"/><circle cx="136" cy="190" r="93"/><circle cx="344" cy="190" r="93" stroke="#d8202a"/></g>`};
-const l=new URLSearchParams(location.search).get('layer');document.body.innerHTML=`<svg width="480" height="480" viewBox="0 0 480 480">${L[l]()}</svg>`;
+const l=new URLSearchParams(location.search).get('layer');const Z=l=='hills-sun'?80:480;document.body.innerHTML=`<svg width="${Z}" height="${Z}" viewBox="0 0 ${Z} ${Z}">${L[l]()}</svg>`;
 </script>

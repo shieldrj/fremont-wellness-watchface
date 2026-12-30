@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Next Stop</string>
+    <string name="slot_line">School day line</string>
+    <string name="slot_minutes">Minutes to the bell</string>
+    <string name="slot_next">Next stop</string>
+</resources>
