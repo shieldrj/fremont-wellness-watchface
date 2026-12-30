@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Foothills: the San Gabriels like the label on an old Pomona orange crate. The sun is an orange that
+     rises at 8:00 and sets at 4:30, and the arcs it passes are the class periods.
+     The pictures are drawn by art/faces.html. The bell schedule is NOT in this file: the
+     school-period-complication app sends the arcs (slot 1) and the words and minutes (slot 2).
+     The sun's path, 240 - 186 cos and 222 - 164 sin over 510 minutes from 8:00, must match
+     SchoolDayArt.kt in that app, or the orange leaves its track.
+     Ambient (wrist down) shows only the ridge, the sun as a ring, the time and the minutes left. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:56:32"/>
+    <Scene backgroundColor="#ff000000">
+        <!-- Sky. Day, night, or the hour around sunrise and sunset, from the weather; by the clock without it. -->
+        <Group name="sky" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="dusk">(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([WEATHER.IS_DAY] != [WEATHER.HOURS.1.IS_DAY])) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] == 6 || [HOUR_0_23] == 17))</Expression>
+                    <Expression name="day">(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; [WEATHER.IS_DAY] &amp;&amp; [WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; [HOUR_0_23] &gt; 6 &amp;&amp; [HOUR_0_23] &lt; 17)</Expression>
+                </Expressions>
+                <Compare expression="dusk"><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/sky_dusk"/></PartImage></Compare>
+                <Compare expression="day"><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/sky_day"/></PartImage></Compare>
+                <Default><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/sky_night"/></PartImage></Default>
+            </Condition>
+        </Group>
+
+        <!-- The class periods along the sun's path, from the school app -->
+        <ComplicationSlot slotId="1" displayName="slot_arcs" supportedTypes="PHOTO_IMAGE EMPTY" x="30" y="44" width="420" height="190">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolSkyService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolSkyService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="420" height="190"/>
+            <Complication type="PHOTO_IMAGE">
+                <Group name="arcs" x="0" y="0" width="420" height="190"><Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <PartImage x="0" y="0" width="420" height="190"><Transform target="alpha" value="(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ![WEATHER.IS_DAY] &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] &lt; 6 || [HOUR_0_23] &gt; 17)) ? 0 : 255"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+                </Group>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+        <Group name="sun" x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Group name="orange" x="200" y="20" width="80" height="80">
+                <Transform target="x" value="240 - 186 * cos(rad(180 * clamp((([HOUR_0_23] * 60 + [MINUTE]) - 480) / 510, -0.06, 1.06))) - 36"/>
+                <Transform target="y" value="222 - 164 * sin(rad(180 * clamp((([HOUR_0_23] * 60 + [MINUTE]) - 480) / 510, -0.06, 1.06))) - 46"/>
+                <Transform target="alpha" value="(([HOUR_0_23] * 60 + [MINUTE]) &gt; 445 &amp;&amp; ([HOUR_0_23] * 60 + [MINUTE]) &lt; 1025) ? 255 : 0"/>
+                <PartImage x="0" y="0" width="80" height="80"><Image resource="@drawable/sun"/></PartImage>
+            </Group>
+        </Group>
+        <Group name="land" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="dusk">(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([WEATHER.IS_DAY] != [WEATHER.HOURS.1.IS_DAY])) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] == 6 || [HOUR_0_23] == 17))</Expression>
+                    <Expression name="day">(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; [WEATHER.IS_DAY] &amp;&amp; [WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; [HOUR_0_23] &gt; 6 &amp;&amp; [HOUR_0_23] &lt; 17)</Expression>
+                </Expressions>
+                <Compare expression="dusk"><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/land_dusk"/></PartImage></Compare>
+                <Compare expression="day"><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/land_day"/></PartImage></Compare>
+                <Default><PartImage x="0" y="0" width="480" height="480"><Image resource="@drawable/land_night"/></PartImage></Default>
+            </Condition>
+        </Group>
+
+        <!-- Date, time and seconds. The seconds sit after the last digit, so they move over for a short hour. -->
+        <PartText x="130" y="90" width="220" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ![WEATHER.IS_DAY] &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] &lt; 6 || [HOUR_0_23] &gt; 17)) ? 0 : 255"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="28" color="#ff0b3a22"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="130" y="90" width="220" height="42">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="(([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ![WEATHER.IS_DAY] &amp;&amp; ![WEATHER.HOURS.1.IS_DAY]) || (!([WEATHER.IS_AVAILABLE] &amp;&amp; [WEATHER.HOURS.1.IS_AVAILABLE]) &amp;&amp; ([HOUR_0_23] &lt; 6 || [HOUR_0_23] &gt; 17)) ? 255 : 0"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="28" color="#ffffffff"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="20" y="191" width="440" height="168">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="national_park_extrabold" size="112" color="#ffffffff" letterSpacing="-0.018"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="386" y="280" width="44" height="48">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="x" value="[HOUR_0_23] % 12 == 0 || [HOUR_0_23] % 12 &gt; 9 || [IS_24_HOUR_MODE] ? 386 : 356"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="32" color="#ffa9cfb9"><Template>%s<Parameter expression="[SECOND_TENS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="406" y="280" width="44" height="48">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="x" value="[HOUR_0_23] % 12 == 0 || [HOUR_0_23] % 12 &gt; 9 || [IS_24_HOUR_MODE] ? 406 : 376"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="32" color="#ffa9cfb9"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Minutes left, and what they count to, from the school app -->
+        <ComplicationSlot slotId="2" displayName="slot_minutes" supportedTypes="RANGED_VALUE EMPTY" x="40" y="322" width="400" height="44">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.schoolperiod.debug/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                primaryProviderType="RANGED_VALUE"
+                secondaryProvider="com.shieldrj.schoolperiod/com.shieldrj.schoolperiod.complication.SchoolDayService"
+                secondaryProviderType="RANGED_VALUE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="400" height="44"/>
+            <Complication type="RANGED_VALUE">
+                <PartText x="2" y="-1" width="180" height="45">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="END"><Font family="national_park_bold" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="194" y="-1" width="204" height="45">
+                    <Variant mode="AMBIENT" target="alpha" value="0"/>
+                    <Text align="START"><Font family="national_park_bold" size="30" color="#ffffffff"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="2" y="-1" width="180" height="45" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <Text align="END"><Font family="national_park_medium" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+                </PartText>
+                <PartText x="194" y="-1" width="204" height="45" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255"/>
+                    <Text align="START"><Font family="national_park_medium" size="30" color="#ffffc72c"><Template>%s<Parameter expression="[COMPLICATION.TITLE]"/></Template></Font></Text>
+                </PartText>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+
+        <!-- Weather, UV and steps -->
+        <Group name="weather" x="86" y="368" width="36" height="36">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Condition>
+                <Expressions>
+                    <Expression name="sun">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                    <Expression name="moon">([WEATHER.CONDITION] == 1 || [WEATHER.CONDITION] == 8) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                    <Expression name="partly_day">([WEATHER.CONDITION] == 14) &amp;&amp; [WEATHER.IS_DAY]</Expression>
+                    <Expression name="partly_night">([WEATHER.CONDITION] == 14) &amp;&amp; ![WEATHER.IS_DAY]</Expression>
+                    <Expression name="cloud">[WEATHER.CONDITION] == 2</Expression>
+                    <Expression name="light_rain">[WEATHER.CONDITION] == 12</Expression>
+                    <Expression name="rain">[WEATHER.CONDITION] == 6</Expression>
+                    <Expression name="heavy_rain">[WEATHER.CONDITION] == 4</Expression>
+                    <Expression name="thunder">[WEATHER.CONDITION] == 9</Expression>
+                    <Expression name="snow">[WEATHER.CONDITION] == 7 || [WEATHER.CONDITION] == 11</Expression>
+                    <Expression name="heavy_snow">[WEATHER.CONDITION] == 5</Expression>
+                    <Expression name="sleet">[WEATHER.CONDITION] == 10</Expression>
+                    <Expression name="fog">[WEATHER.CONDITION] == 3 || [WEATHER.CONDITION] == 13</Expression>
+                    <Expression name="wind">[WEATHER.CONDITION] == 15</Expression>
+                </Expressions>
+                <Compare expression="sun"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sun"/></PartImage></Compare>
+                <Compare expression="moon"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_moon"/></PartImage></Compare>
+                <Compare expression="partly_day"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_day"/></PartImage></Compare>
+                <Compare expression="partly_night"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_partly_night"/></PartImage></Compare>
+                <Compare expression="cloud"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_cloud"/></PartImage></Compare>
+                <Compare expression="light_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_light_rain"/></PartImage></Compare>
+                <Compare expression="rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_rain"/></PartImage></Compare>
+                <Compare expression="heavy_rain"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_rain"/></PartImage></Compare>
+                <Compare expression="thunder"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_thunder"/></PartImage></Compare>
+                <Compare expression="snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_snow"/></PartImage></Compare>
+                <Compare expression="heavy_snow"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_heavy_snow"/></PartImage></Compare>
+                <Compare expression="sleet"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_sleet"/></PartImage></Compare>
+                <Compare expression="fog"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_fog"/></PartImage></Compare>
+                <Compare expression="wind"><PartImage x="0" y="0" width="36" height="36"><Image resource="@drawable/wx_wind"/></PartImage></Compare>
+            </Condition>
+        </Group>
+        <PartText x="106" y="360" width="110" height="50">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="33" color="#ffffffff"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="75" y="397" width="130" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="national_park_medium" size="20" color="#ffa9cfb9"><Template>high %s°<Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="205" y="360" width="70" height="50">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="33" color="#ffffffff"><Template>%s<Parameter expression="[WEATHER.UV_INDEX]"/></Template></Font></Text>
+        </PartText>
+        <PartText x="205" y="397" width="70" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="national_park_medium" size="20" color="#ffa9cfb9">UV</Font></Text>
+        </PartText>
+        <PartText x="266" y="360" width="140" height="50">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="33" color="#ffffffff"><Template>%s<Parameter expression="numberFormat(&quot;#,###&quot;, [STEP_COUNT])"/></Template></Font></Text>
+        </PartText>
+        <PartText x="286" y="397" width="100" height="30">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="national_park_medium" size="20" color="#ffa9cfb9">steps</Font></Text>
+        </PartText>
+
+        <!-- Heart rate and battery, kept small -->
+        <PartText x="120" y="427" width="240" height="32">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER"><Font family="national_park_bold" size="21" color="#ffffffff"><Template>%s bpm · %s%%<Parameter expression="[HEART_RATE] &gt; 0 ? numberFormat(&quot;#&quot;, [HEART_RATE]) : &quot;--&quot;"/><Parameter expression="[BATTERY_PERCENT]"/></Template></Font></Text>
+        </PartText>
+
+        <!-- Tap areas: invisible, on top. The school slots open the school app by themselves. -->
+        <PartDraw name="tap_date" x="150" y="92" width="180" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="CALENDAR"/>
+            <Rectangle x="0" y="0" width="180" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_weather" x="74" y="368" width="198" height="58"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.watch.weather"/>
+            <Rectangle x="0" y="0" width="198" height="58"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_steps" x="276" y="368" width="140" height="58"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="com.samsung.android.wear.shealth/com.samsung.android.wear.shealth.app.steps.view.StepsActivity"/>
+            <Rectangle x="0" y="0" width="140" height="58"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_heart" x="150" y="428" width="88" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="HEALTH_HEART_RATE"/>
+            <Rectangle x="0" y="0" width="88" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+        <PartDraw name="tap_battery" x="242" y="428" width="88" height="44"><Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Launch target="BATTERY_STATUS"/>
+            <Rectangle x="0" y="0" width="88" height="44"><Fill color="#00000000"/></Rectangle>
+        </PartDraw>
+
+        <!-- Ambient -->
+        <PartImage x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/><Image resource="@drawable/hills_ambient"/></PartImage>
+        <Group name="sun_asleep" x="0" y="0" width="480" height="480" alpha="0"><Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Group name="orange_asleep" x="200" y="20" width="36" height="36">
+                <Transform target="x" value="240 - 186 * cos(rad(180 * clamp((([HOUR_0_23] * 60 + [MINUTE]) - 480) / 510, -0.06, 1.06))) - 18"/>
+                <Transform target="y" value="222 - 164 * sin(rad(180 * clamp((([HOUR_0_23] * 60 + [MINUTE]) - 480) / 510, -0.06, 1.06))) - 18"/>
+                <Transform target="alpha" value="(([HOUR_0_23] * 60 + [MINUTE]) &gt; 445 &amp;&amp; ([HOUR_0_23] * 60 + [MINUTE]) &lt; 1025) ? 255 : 0"/>
+                <PartDraw x="0" y="0" width="36" height="36"><Ellipse x="3" y="3" width="30" height="30"><Stroke color="#fff59a23" thickness="3"/></Ellipse></PartDraw>
+            </Group>
+        </Group>
+        <PartText x="20" y="191" width="440" height="168" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="national_park_medium" size="112" color="#ffd5ddd4"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+    </Scene>
+</WatchFace>

@@ -34,7 +34,7 @@ android {
     sourceSets["main"].res.srcDir("../shared-res")
 
     // The same checks run against the Civic and Round Glasses faces.
-    sourceSets["test"].java.srcDir("../shared-test")
+    sourceSets["test"].java.srcDirs("../shared-test/every-face", "../shared-test/hourly")
 }
 
 dependencies {

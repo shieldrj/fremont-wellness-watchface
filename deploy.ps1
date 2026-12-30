@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds one of the three watch faces and installs it on Robert's Galaxy Watch 7.
+    Builds one of the five watch faces and installs it on Robert's Galaxy Watch 7.
 
 .DESCRIPTION
     The watch has no stable address. Its IP, its randomized Wi-Fi MAC and its wireless-debugging
@@ -14,7 +14,7 @@
     phone, where a watch face does nothing at all, while the watch went without the build.
 
 .PARAMETER Face
-    Which face: fremont (the default), civic or glasses.
+    Which face: fremont (the default), civic, glasses, foothills or nextstop.
 
 .PARAMETER SkipBuild
     Install the APK already in <module>\build\outputs\apk\debug without rebuilding it.
@@ -25,7 +25,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('fremont', 'civic', 'glasses')]
+    [ValidateSet('fremont', 'civic', 'glasses', 'foothills', 'nextstop')]
     [string]$Face = 'fremont',
     [switch]$SkipBuild,
     [switch]$SkipTests
@@ -40,6 +40,8 @@ $Module, $PackageBase, $FaceName = switch ($Face) {
     'fremont' { 'app', 'com.shieldrj.wellnesswatchface', 'Fremont Wellness' }
     'civic'   { 'civic', 'com.shieldrj.civicdash', 'Civic Dash' }
     'glasses' { 'glasses', 'com.shieldrj.roundglasses', 'Round Glasses' }
+    'foothills' { 'foothills', 'com.shieldrj.foothills', 'Foothills' }
+    'nextstop' { 'nextstop', 'com.shieldrj.nextstop', 'Next Stop' }
 }
 $ApkPath = Join-Path $PSScriptRoot "$Module\build\outputs\apk\debug\$Module-debug.apk"
 # A hint for when the watch is dozing and not advertising. Gitignored: it is machine-local and
