@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Radar</string>
+    <string name="map_label">Radar map</string>
+    <string name="ring_label">Next hour of rain</string>
+</resources>

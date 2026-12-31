@@ -1,6 +1,6 @@
 # Fremont Wellness Watch Face (Galaxy Watch 7 / Wear OS 5)
 
-This repo holds six watch faces: **Fremont Wellness** (`app`, described below), **Civic Dash**
+This repo holds seven watch faces: **Fremont Wellness** (`app`, described below), **Civic Dash**
 (`civic`), modeled on the dashboard of a 2013 Honda Civic, and **Round Glasses** (`glasses`), with
 the hour in one lens and the minutes in the other. The last two show weather, a four-hour forecast,
 heart rate, steps, battery, UV, sunset, and the school period or home air reading. They use the
@@ -16,6 +16,12 @@ app, and use the National Park and Golos Text fonts under the same license.
 possession, down and ball position. The `gameday` watch app feeds it from ESPN's public scoreboard, and
 between games it counts down to the next kickoff. It uses Barlow Condensed under the same license. This is a
 personal project, not connected with the Bengals, the NFL or ESPN.
+
+**Radar Ring** (`radarring`) is a small radar station: live rain on a map of highways and towns, a sweeping beam, and the
+next hour of rain around the rim. The `radar` watch app feeds it from NOAA radar, NASA GIBS satellite pictures, the
+Terrain Tiles elevation data on AWS and US Census Bureau highways. Town names are from [GeoNames](https://www.geonames.org)
+(CC BY 4.0). It uses Barlow Semi Condensed under the same license. It is not an official weather service: do not rely on it
+for safety.
 
 Custom high-density watch face designed for Robert's workday at the Fremont Academy Wellness Center. Built using Google & Samsung's official **Watch Face Format (WFF)** standard for maximum battery efficiency, OLED burn-in protection, and full complication customization.
 
