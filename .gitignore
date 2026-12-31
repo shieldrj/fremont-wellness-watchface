@@ -19,3 +19,5 @@
 *.aab
 
 .watch-address
+/radar/build
+/radarring/build

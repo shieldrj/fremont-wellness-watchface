@@ -16,7 +16,9 @@ class WatchFaceRulesTest : FaceFile() {
     @Test
     fun everyPictureAndFontNamedIsShippedAndUsed() {
         val drawn = Regex("""@drawable/(\w+)""").findAll(xml).map { it.groupValues[1] }.toSet()
-        assertEquals(drawn + "preview", files("drawable-nodpi") + files("../../../../shared-res/drawable-nodpi"))
+        // Only a face that takes the shared weather pictures into its build has to draw them.
+        val shared = if ("shared-res" in File("build.gradle.kts").readText()) files("../../../../shared-res/drawable-nodpi") else emptySet()
+        assertEquals(drawn + "preview", files("drawable-nodpi") + shared)
         assertEquals(elements("Font").map { it.getAttribute("family") }.toSet(), files("font"))
     }
 

@@ -36,7 +36,7 @@ port means a stale mDNS record. Only Robert can re-pair: *Settings → Developer
 Wireless debugging → Pair new device* shows a 6-digit code that exists nowhere but the watch
 screen, and then `adb pair <ip>:<port> <code>`.
 
-## Six faces live here
+## Seven faces live here
 
 | Module | Name on the watch | Install with |
 |---|---|---|
@@ -46,6 +46,7 @@ screen, and then `adb pair <ip>:<port> <code>`.
 | `foothills` | Foothills (an orange crosses the sky over the school day) | `.\deploy.ps1 -Face foothills` |
 | `nextstop` | Next Stop (the school day as a metro line) | `.\deploy.ps1 -Face nextstop` |
 | `bengals` | Bengals (the field from above, live during a game) | `.\deploy.ps1 -Face gameday`, then `-Face bengals` |
+| `radarring` | Radar Ring (live weather radar, with him at the blue dot) | `.\deploy.ps1 -Face radar`, then `-Face radarring` |
 
 Robert chose Foothills and Next Stop on 2026-12-29 for work, 6:00 AM to 4:30 PM, Monday to Friday. Round
 Glasses is for after 4:30. His phone does the switching (Modes and Routines); no face can.
@@ -87,6 +88,28 @@ draws only the grass, the time, and the readings between games.
   college-football --es team 97 --es event 401874427`. Add `--ez touchdown true` alone for the touchdown
   screen. **Always finish with `--ez bengals true`**, or the watch keeps following the other team.
 - Tapping the face opens the same field full screen. Tapping that sets the TV delay.
+
+## The Radar Ring face and the Radar app
+
+`radar` is not a face. It is the watch app that draws the map and the ring for `radarring`. The face itself draws
+the beam, the time with seconds, the temperature, and the high and low, so those work with no signal.
+
+- **Robert chose it on 2026-12-31** over nine other drawings. What he asked for: a map he can place himself on
+  (highways and town names), modern, like a radar station, and easy to read. He asked for hours, minutes and seconds.
+- **Data, all free and with no account:** NOAA radar (lower 48 states only), NASA's satellite clouds when no rain is
+  in view by day, public elevation tiles, and Census Bureau highways. Town names are GeoNames (CC BY 4.0).
+- **It runs only while Radar Ring is the face on the watch.** The system asks every 5 minutes; nothing else wakes it.
+- **Privacy:** it has only the rough location. The weather servers get it rounded to a tenth of a degree (6 miles), and
+  the map servers get whole tiles. Keep both. Never commit a map drawn around his real location: this repo is public.
+- **The ring is a guess that fades.** It slides the storm along its own path. Scored on a real storm, "rain or no rain" was
+  right 82% of the time at 10 minutes, 73% at 30, and 57% at 60, no better than a coin toss. So the words stop at 40
+  minutes. To score it again, save pictures as `000.png`, `010.png`... and set `RADAR_BACKTEST` to the folder.
+- **An old or missing picture must say so on the map** ("Radar from 12:05", "No signal"). Never leave the last map up alone.
+- **NASA sometimes sends a blank or solid yellow picture.** `Store.clouds` skips those.
+- The dot (240,208), the panel (y 302) and the ring (radius 208 out) are in `Art.kt`, `watchface.xml` and `art/faces.html`.
+- **Trying it somewhere else:** `adb -s <watch> shell am start -n com.shieldrj.radar.debug/com.shieldrj.radar.LoopActivity
+  --ef lat 39.10 --ef lon -84.52`. **Always finish with `--ez here true`**, or the watch stays in the other city.
+- Tapping the face plays the last hour of radar full screen.
 
 ## Slot 3 comes from another repo
 

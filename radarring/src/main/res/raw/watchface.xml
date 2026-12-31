@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radar Ring: live radar with the watch at the blue dot, and the next hour of rain around the rim.
+     The map (slot 1) and the rim (slot 2) are pictures from the :radar app, each the size of the screen. Their
+     places are in Art.kt over there: the dot at 240,208, the time panel from y 302, the rim from radius 208 out.
+     The beam and the panel are art/faces.html, layers radar-sweep and radar-panel.
+     On the rim, a color sits where the minute hand will be when that rain arrives. The white mark is now.
+     The time and the temperatures are drawn here, so they work with no app and no signal. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+    <Scene backgroundColor="#ff000000">
+        <ComplicationSlot slotId="1" displayName="slot_map" supportedTypes="PHOTO_IMAGE EMPTY" x="0" y="0" width="480" height="480">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.radar.debug/com.shieldrj.radar.MapService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.radar/com.shieldrj.radar.MapService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="480" height="480"/>
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+
+        <!-- One turn every 6 seconds, around the dot. -->
+        <PartImage name="beam" x="0" y="-32" width="480" height="480" pivotX="0.5" pivotY="0.5">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="angle" value="[SECOND_MILLISECOND] * 60"/>
+            <Image resource="@drawable/sweep"/>
+        </PartImage>
+        <PartImage name="panel" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Image resource="@drawable/panel"/>
+        </PartImage>
+
+        <ComplicationSlot slotId="2" displayName="slot_ring" supportedTypes="PHOTO_IMAGE EMPTY" x="0" y="0" width="480" height="480">
+            <DefaultProviderPolicy primaryProvider="com.shieldrj.radar.debug/com.shieldrj.radar.RingService"
+                primaryProviderType="PHOTO_IMAGE"
+                secondaryProvider="com.shieldrj.radar/com.shieldrj.radar.RingService"
+                secondaryProviderType="PHOTO_IMAGE"
+                defaultSystemProvider="EMPTY" defaultSystemProviderType="EMPTY"/>
+            <BoundingBox x="0" y="0" width="480" height="480"/>
+            <Complication type="PHOTO_IMAGE">
+                <PartImage x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="90"/><Image resource="[COMPLICATION.PHOTO_IMAGE]"/></PartImage>
+            </Complication>
+            <Complication type="EMPTY"/>
+        </ComplicationSlot>
+
+        <Group name="now" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+            <Variant mode="AMBIENT" target="alpha" value="150"/>
+            <Transform target="angle" value="[MINUTE] * 6 + [SECOND] * 0.1"/>
+            <PartDraw x="235" y="1" width="10" height="33">
+                <RoundRectangle x="1" y="1" width="8" height="31" cornerRadiusX="3" cornerRadiusY="3"><Fill color="#ffffffff"/></RoundRectangle>
+            </PartDraw>
+        </Group>
+
+        <!-- Wrist up. Each digit of the seconds has its own place, because a 1 is narrower than a 4. -->
+        <Group name="time" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <PartText x="76" y="288" width="210" height="108">
+                <Text align="END"><Font family="barlow_semi_bold" size="84" color="#ffffffff"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+            </PartText>
+            <PartText x="280" y="315" width="30" height="76">
+                <Text align="CENTER"><Font family="barlow_semi_bold" size="56" color="#ff5fd3e8">:</Font></Text>
+            </PartText>
+            <PartText x="301" y="315" width="36" height="76">
+                <Text align="CENTER"><Font family="barlow_semi_bold" size="56" color="#ff5fd3e8"><Template>%s<Parameter expression="[SECOND_TENS_DIGIT]"/></Template></Font></Text>
+            </PartText>
+            <PartText x="332" y="315" width="36" height="76">
+                <Text align="CENTER"><Font family="barlow_semi_bold" size="56" color="#ff5fd3e8"><Template>%s<Parameter expression="[SECOND_UNITS_DIGIT]"/></Template></Font></Text>
+            </PartText>
+        </Group>
+        <Group name="weather" x="0" y="0" width="480" height="480">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+            <PartText x="118" y="386" width="106" height="52">
+                <Text align="END"><Font family="barlow_semi_bold" size="40" color="#ffffcf4d"><Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/></Template></Font></Text>
+            </PartText>
+            <PartText x="236" y="394" width="116" height="38">
+                <Text align="START"><Font family="barlow_semi_semibold" size="25" color="#fff2f7fa"><Template>H%s  L%s<Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]"/><Parameter expression="[WEATHER.DAY_TEMPERATURE_LOW]"/></Template></Font></Text>
+            </PartText>
+        </Group>
+
+        <!-- Wrist down: no map, no seconds, and the rim stays, dim. -->
+        <PartText name="time_down" x="50" y="140" width="380" height="150" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <Text align="CENTER"><Font family="barlow_semi_semibold" size="122" color="#ffcfd6d8"><Template>%s:%s<Parameter expression="[IS_24_HOUR_MODE] ? [HOUR_0_23] : [HOUR_1_12]"/><Parameter expression="[MINUTE_Z]"/></Template></Font></Text>
+        </PartText>
+        <Group name="weather_down" x="0" y="0" width="480" height="480" alpha="0">
+            <Variant mode="AMBIENT" target="alpha" value="255"/>
+            <PartText x="70" y="280" width="340" height="56">
+                <Transform target="alpha" value="[WEATHER.IS_AVAILABLE] ? 255 : 0"/>
+                <Text align="CENTER"><Font family="barlow_semi_semibold" size="38" color="#ffa88a3c"><Template>%s°   H%s  L%s<Parameter expression="[WEATHER.TEMPERATURE]"/><Parameter expression="[WEATHER.DAY_TEMPERATURE_HIGH]"/><Parameter expression="[WEATHER.DAY_TEMPERATURE_LOW]"/></Template></Font></Text>
+            </PartText>
+        </Group>
+    </Scene>
+</WatchFace>
